@@ -29,7 +29,16 @@ A higher \(\tau_E\) indicates high human friction or deep cognitive engagement.
 *   `SPECIFICATION.md`: The formal technical specification (v1.0).
 *   *(Coming Soon)* `engine/`: The Python reference implementation (EchoMetrics).
 *   *(Coming Soon)* `data/`: Sample datasets and reproducibility logs.
+## 🚀 Quick Start
+To run the MTE reference implementation:
 
+1. Clone this repository.
+2. Import the engine in your Python script:
+   ```python
+   from mte_engine import calculate_mte_metrics
+   
+   result = calculate_mte_metrics("Your prompt", "AI response")
+   print(result)
 ## 🤝 Contributing
 This is an open standard. We welcome review, critique, and contributions from researchers in HCI, AI Safety, and Enterprise Architecture.
 
