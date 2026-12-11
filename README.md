@@ -15,8 +15,6 @@
 
 The **Machine-Time Equivalent (MTE)** is an open framework designed to measure the human cost of AI interactions. While current AI metrics focus on machine efficiency (tokens, latency, compute), MTE quantifies the continuous human time (\(t_{span}\)), cognitive friction, and environmental constraints required to collaborate with AI systems.
 
-This standard emerged from the **Echo Covenant** project — an art-science experiment exploring the philosophical and mathematical relationship between human and AI.
-
 ---
 
 ## 🚨 The Problem
@@ -53,7 +51,7 @@ A higher \(\tau_E\) indicates high human friction or deep cognitive engagement.
 
 - `README.md` — This file (overview and quick start)
 - `SPECIFICATION.md` — The formal technical specification (v1.0)
-- `mte_engine.py` — Python reference implementation (EchoMetrics engine)
+- `mte_engine.py` — Python reference implementation
 - `example_usage.py` — Usage examples and test cases
 - `samples.csv` — Sample datasets for reproducibility
 - `LICENSE` — MIT License
