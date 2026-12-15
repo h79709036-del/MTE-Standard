@@ -23,7 +23,7 @@ The MTE tracing specification was reviewed by MLflow maintainer Haoji Tang throu
 
 - The review identified two documentation gaps in MLflow's tracing API (metadata filtering limitations and session-level counting), which MLflow addressed separately.
 - The resulting profile, refined through this exchange, is maintained here as an external convention:
-  - **[MTE on MLflow Profile v0.2](https://gist.github.com/h79709036-del/8e01c624e24b40301d416a2464c0d97b)** *(MIT-licensed, includes maintainer-reviewed adjustments)*
+  - **[MTE on MLflow Profile v0.2](https://gist.github.com/h79709036-del/8e01c624e24b40301d416a2464c0d97b)** _(MIT-licensed, includes maintainer-reviewed adjustments)_
 
 ---
 
