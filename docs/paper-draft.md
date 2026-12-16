@@ -35,6 +35,15 @@ The rapid integration of Large Language Models (LLMs) into workflows has created
 - τ_E distribution per session and per model
 - Effect of network_condition (VPN/direct) on t_span
 - Rework rate (0 vs ∅ distinction)
+| Session | Tool | Network | T | τ_E (s) | Wait % | Review % |
+|---------|------|---------|---|---------|--------|----------|
+| 1 | Qwen | VPN | 1 | 30.8 | 41.0% | 13.0% |
+| 2 | Qwen | VPN | 1 | 61.3 | 50.0% | 21.7% |
+| 3 | Qwen | VPN | 2 | 119.5 | 25.2% | 51.0% |
+| 4 | DeepSeek | Direct | 4 | 60.4 | 19.2% | 41.7% |
+| 5 | DeepSeek | Direct | 1 | 31.1 | 18.3% | 31.5% |
+| 6 | DeepSeek | Direct | 3 | 13.8 | ~19%* | ~36%* |
+| 7 | Gemini | VPN* | 2 | 40.2 | 11.9% | 36.5% |
 
 ## 4. Limitations
 1. T inversion: low τ_E ≠ better AI
