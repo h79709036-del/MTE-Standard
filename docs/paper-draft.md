@@ -44,7 +44,6 @@ The rapid integration of Large Language Models (LLMs) into workflows has created
 | 5 | DeepSeek | Direct | 1 | 31.1 | 18.3% | 31.5% |
 | 6 | DeepSeek | Direct | 3 | 13.8 | ~19%* | ~36%* |
 | 7 | Gemini | VPN* | 2 | 40.2 | 11.9% | 36.5% |
-
 ## 4. Limitations
 1. T inversion: low τ_E ≠ better AI
 2. Idle time included in t_span (no idle_cap yet)
