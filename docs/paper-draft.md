@@ -1,6 +1,6 @@
 # A Single-Participant Pilot of the Machine-Time Equivalent (MTE) Convention
 
-**Status:** Working Draft v2.4 — NOT ready for citation  
+**Status:** Working Draft v2.5 — NOT ready for citation  
 **Author:** Mahmoud Reza Abdi (Independent Researcher)  
 **Date:** December 2026  
 **Repository:** https://github.com/h79709036-del/MTE-Standard  
@@ -8,11 +8,14 @@
 **Locked prior draft:** Release paper-v2.3-draft  
 **Keywords:** human–AI interaction, time-on-task, measurement convention, ∅ protocol, single-participant pilot, cognitive cost identifiability
 
-**Changes v2.3 → v2.4:**
-- Expanded Section 6 (Related Work) with 5 arXiv papers (arXiv:2609.21117, arXiv:2605.23177, arXiv:2611.12019, arXiv:2607.01904, arXiv:2402.09683).
-- Added Section 6.4 (Positioning): MTE framed as a proposed convention among the cited works.
-- Added References 8–12; author names marked `[TBD]` and to be completed from arXiv listings.
-- Minor fix: aggregate review share `27.7%` → `27.8%` in Abstract and Section 4.3, matching Table 4.2.
+**Changes v2.4 → v2.5:**
+- **C1** — Section 1.3: added sentence clarifying that the Level 1 formulation (τ_E = t_active / (T + T_∅)) extends the Level 0 formulation (τ_E = t_span / T) in [5,6]; [5,6] retained as the historical reference.
+- **C2** — Abstract (Finding 3): "nearly identical" replaced by "comparable", with band context (35–40 s) and full-session range (13.8–119.5 s).
+- **C3** — Table 4.1 Note: added n=7 mean (54.0 s) and median (40.2 s) across complete sessions, and clarified that the 13.8–119.5 s range includes Session 6 (partial).
+- **M1** — References 8–12 replaced with verified author lists.
+- **M2** — Symbol Table: added "scale" definition.
+- **M4** — Section 6.2 point (i): "not" → "complementary to".
+- **M3** — Section 6.4: cross-reference to Theorems 2/3/4 flagged as `[verify against docs/theory-appendix.md]`; pending confirmation before submission.
 
 ---
 
@@ -22,7 +25,7 @@ Large Language Model (LLM) workflows are measured mainly on machine-side efficie
 
 We formalize a Non-Identifiability Theorem: true cognitive cost C_true is not structurally identifiable from timestamp telemetry alone; additional observations are required, with activity indicators A_t (MTE Level 2) supplying the minimal necessary part. We present a single-participant pilot (8 sessions, 3 tools, MTE Logger v0.2, offline single-file HTML).
 
-Central illustrative evidence: two Gemini/VPN sessions with nearly identical τ_E (40.2 s vs 34.6 s) show inverted state distributions (Session 7: 51.6% compose / 11.9% wait / 36.5% review; Session 8: 34.1% compose / 52.0% wait / 13.8% review). One ratio hides opposite human experiences, which is the non-identifiability gap in practice.
+Central illustrative evidence: two Gemini/VPN sessions with comparable τ_E (40.2 s vs 34.6 s; both within a 35–40 s band, well inside the session range 13.8–119.5 s) show inverted state distributions (Session 7: 51.6% compose / 11.9% wait / 36.5% review; Session 8: 34.1% compose / 52.0% wait / 13.8% review). One ratio hides opposite human experiences, which is the non-identifiability gap in practice.
 
 Further observations: aggregate state shares are compose 43.6%, wait 28.6%, review 27.8%; no single state dominates, and review is largest in 2/8 sessions. Rework was recorded as a real zero (not ∅) across all sessions. Network condition and tool identity are confounded in this pilot, so no tool or network effect is claimed. Heavier theoretical constructs (fragmentation inversion, generalized metric M*, Ω*, prospective causal baseline, algorithmic lower bound) are fenced in the companion theory appendix and are not validated here. This is an operational feasibility pilot; multi-participant validation is required.
 
@@ -43,6 +46,8 @@ METR (2025) found that experienced developers using AI were 19% slower, not fast
 τ_E = t_active / (T + T_∅)
 
 where t_active is active human time from session start to end (manual pauses excluded), T is the number of recorded machine turns, and T_∅ is the number of unrecorded turns. The convention includes a strict ∅-protocol: unrecorded data is never silently converted to zero.
+
+The Level 0 formulation τ_E = t_span / T in [5,6] is extended here by idle exclusion and ∅-marking; [5,6] are retained as the historical reference.
 
 ### 1.4 Contributions
 
@@ -73,6 +78,7 @@ where t_active is active human time from session start to end (manual pauses exc
 | η_i | Non-cognitive idle/wait duration in turn i | latent |
 | q (scalar) | Accepted output quality ∈ (0,1] | 3–4 |
 | Q_comp | Task completion indicator ∈ {0,1} | 2–3 |
+| scale | Declared unit / anchor for quality normalization (e.g., quality score range) | 3–4 |
 | C_true | True cognitive cost = Σ s_i | latent |
 
 Level 0: τ_E, T, T_∅, ∅, coverage. Level 1: t_active, idle rule, coverage. Level 2: activity indicator A_t. Level 3–4: quality q, completion Q_comp, and theoretical constructs in the appendix.
@@ -131,7 +137,7 @@ The pilot reports descriptive statistics only. Because network condition and too
 | 7 | Gemini | VPN | 2 | 0 | 1.00 | 40.2 | no | 11.9 | 36.5 | 51.6 | 0 / 0 |
 | 8 | Gemini | VPN | 1 | 0 | 1.00 | 34.6 | no | 52.0 | 13.8 | 34.1 | 0 / 0 |
 
-*Note.* Rounding produces ±0.2% sums (e.g., S2 100.2%, S8 99.9%); rework = 0 and pause = 0 in these sessions. Session 6 shares from raw CSV.
+*Note.* Rounding produces ±0.2% sums (e.g., S2 100.2%, S8 99.9%); rework = 0 and pause = 0 in these sessions. Session 6 shares from raw CSV. Session 6 is partial (coverage = 0.75, T_∅ = 1). Mean τ_E across complete sessions only (n=7): 54.0 s; median: 40.2 s. The range 13.8–119.5 s includes Session 6 (partial); the n=7 mean and median exclude it.
 
 ### 4.2 Descriptive Statistics (N = 8)
 
@@ -152,7 +158,7 @@ Sessions via VPN (Qwen, Gemini; n=5) show mean wait share 36.0% (range 11.9–52
 
 ### 4.5 Finding 3: Illustrative Non-Identifiability (Sessions 7 vs 8)
 
-Sessions 7 and 8 both used Gemini via VPN, with similar τ_E (40.2 s vs 34.6 s), yet opposite state distributions:
+Sessions 7 and 8 both used Gemini via VPN, with comparable τ_E (40.2 s vs 34.6 s), yet opposite state distributions:
 
 - Session 7: compose 51.6%, wait 11.9%, review 36.5% — fast responses; time spent composing and reviewing.
 - Session 8: compose 34.1%, wait 52.0%, review 13.8% — slow responses; time spent waiting, little review.
@@ -186,7 +192,7 @@ Extended theoretical and technical limitations (fragmentation inversion, idle im
 
 Existing work establishes that AI assistance reallocates work time without reliably reducing it. Mozannar et al. (CHI 2024) introduced the CUPS taxonomy and reported verification as a substantial share of programmer time in AI-assisted coding. METR (2025) ran a randomized controlled trial with 16 experienced open-source developers and 246 tasks, finding a 19% slowdown despite a perceived 20% speedup. Two further studies extend this picture. arXiv:2605.23177 (N=1237) reports no difference in actual completion time between independent and AI-assisted tasks, while participants predict AI to be substantially faster; effort and time dissociate, and the speedup is largely subjective. arXiv:2607.01904 (802 developers, 196,212 pull requests) reports that AI roughly doubled PR throughput, but reviewer load per PR also doubled and automated review overtook human review — the adoption cost fell on review, not on generation.
 
-MTE complements these studies with a lightweight session-level disclosure convention rather than an instrumented lab setting, and its state decomposition (compose / wait / review / rework) makes the redistribution visible: the same throughput gain cited in arXiv:2607.01904 corresponds, in the pilot, to a review-share of 13–51% across sessions and a dominant-compose/dominant-wait split across sessions with nearly identical aggregate τ_E (Section 4.5).
+MTE complements these studies with a lightweight session-level disclosure convention rather than an instrumented lab setting, and its state decomposition (compose / wait / review / rework) makes the redistribution visible: the same throughput gain cited in arXiv:2607.01904 corresponds, in the pilot, to a review-share of 13–51% across sessions and a dominant-compose/dominant-wait split across sessions with comparable aggregate τ_E (Section 4.5).
 
 ### 6.2 Human–AI Interaction Metrics
 
@@ -196,7 +202,7 @@ Ehsan's notion of the "Algorithmic Imprint" (FAccT 2022) holds that algorithmic 
 
 MTE is compatible with these findings and adds four properties they do not provide:
 
-(i) **Continuous human time, not interaction count or physiological probe.** Cost is measured in seconds of active human time (t_active), so it can be logged in ordinary workflows without dedicated hardware.
+(i) **Continuous human time, complementary to interaction count and physiological probe.** Cost is measured in seconds of active human time (t_active), so it can be logged in ordinary workflows without dedicated hardware.
 (ii) **State decomposition.** Time is split into compose, wait, review, rework, other, and pause — making "productive" vs "wasteful" friction measurable rather than conceptual — a direct operationalization of arXiv:2402.09683.
 (iii) **Explicit ∅-protocol.** Missing data is recorded as ∅ and never imputed as 0.0 — a requirement when automation hides part of the human cost, as in arXiv:2607.01904.
 (iv) **Tool-agnostic session-level instrument.** The same fields apply across Qwen, DeepSeek, and Gemini (pilot, N=1, 8 sessions) without platform modification.
@@ -214,13 +220,13 @@ The works above establish the problem: outcome and throughput metrics do not mea
 MTE is proposed as that standard. It is not a new theory of human–AI collaboration; it is a proposed convention for measuring the human side of it. Its theorems make the limits explicit:
 
 - **Theorem 1** (non-identifiability of C_true from timestamps alone) explains why state separation is necessary — cf. arXiv:2609.21117 and the S7/S8 case.
-- **Theorem 2** (fragmentation inversion; theory appendix) explains why per-turn averages and session-level τ_E can disagree — cf. arXiv:2607.01904 on how aggregated throughput hides distributional cost.
-- **Theorem 3** (back-door identification of t_base; theory appendix) specifies what must be conditioned on for causal claims — cf. the prediction-versus-actual dissociation in arXiv:2605.23177.
-- **Theorem 4** (W_min ≥ c·K(x|y); theory appendix) gives a lower bound on verification cost — arXiv:2611.12019 is an empirical instantiation (verification as the major hidden cost), and arXiv:2402.09683 names the complementary productive-versus-wasteful distinction.
+- **Theorem 2** (fragmentation inversion; theory appendix) explains why per-turn averages and session-level τ_E can disagree — cf. arXiv:2607.01904 on how aggregated throughput hides distributional cost. `[verify against docs/theory-appendix.md]`
+- **Theorem 3** (back-door identification of t_base; theory appendix) specifies what must be conditioned on for causal claims — cf. the prediction-versus-actual dissociation in arXiv:2605.23177. `[verify against docs/theory-appendix.md]`
+- **Theorem 4** (W_min ≥ c·K(x|y); theory appendix) gives a lower bound on verification cost — arXiv:2611.12019 is an empirical instantiation (verification as the major hidden cost), and arXiv:2402.09683 names the complementary productive-versus-wasteful distinction. `[verify against docs/theory-appendix.md]`
 
 **Open question retained as ∅:** arXiv:2609.21117, arXiv:2605.23177, arXiv:2607.01904 report group-level effects (N=1237, N=802, etc.), whereas MTE is currently a single-participant pilot (N=1). Whether session-level τ_E distributions reproduce those group-level effects is not yet established.
 
-**Verification note.** Analyses in 6.1–6.4 use paper abstracts/summaries; full-text verification of the five cited papers: ∅. Author names in References 8–12 are marked `[TBD]` and must be completed from the corresponding arXiv pages before submission.
+**Verification note (v2.5).** Analyses in 6.1–6.4 use paper abstracts/summaries; full-text verification of the five cited papers: ∅. Author names in References 8–12 are now verified and complete. Theorem cross-reference (Section 6.4 → theory appendix) remains to be verified: ∅.
 
 ---
 
@@ -266,7 +272,7 @@ AI tools (Qwen, DeepSeek, Claude, Gemini) were used for code drafting, translati
 
 ## 11. Conclusion
 
-This N=1 pilot is not generalizability evidence; it tests operationalizability. MTE Logger v0.2 ran without errors across 8 sessions, 3 tools, and mixed network conditions. The most informative result is negative: near-identical τ_E can hide opposite human experiences (S7 vs S8), matching Theorem 1 and motivating Level 2. Claims of review dominance are not supported in aggregate and are reported as such. Next steps are multi-participant validation, the prospective causal design, and Levels 1–4.
+This N=1 pilot is not generalizability evidence; it tests operationalizability. MTE Logger v0.2 ran without errors across 8 sessions, 3 tools, and mixed network conditions. The most informative result is negative: comparable τ_E can hide opposite human experiences (S7 vs S8), matching Theorem 1 and motivating Level 2. Claims of review dominance are not supported in aggregate and are reported as such. Next steps are multi-participant validation, the prospective causal design, and Levels 1–4.
 
 ---
 
@@ -295,13 +301,13 @@ This work received no external funding.
 5. MTE Standard v1.0 — DOI: 10.5281/zenodo.25091078.
 6. MTE v1.1 (When the Machine Takes Our Time) — DOI: 10.5281/zenodo.25159860.
 7. MTE Logger v0.2 — https://github.com/h79709036-del/MTE-Standard.
-8. [Author(s) TBD]. (2026). Evaluating Human-AI Collaboration by Quality and Cost. arXiv:2609.21117.
-9. [Author(s) TBD]. (2026). Cognitive Offloading and the Speedup Illusion. arXiv:2605.23177.
-10. [Author(s) TBD]. (2026). Feeling Easier, Working Harder: Cognitive Load in AI-Assisted Code. arXiv:2611.12019.
-11. [Author(s) TBD]. (2026). AI Writes Faster Than Humans Can Review: A Longitudinal Study of an Enterprise "2×" Mandate. arXiv:2607.01904.
-12. [Author(s) TBD]. (2024). Exploring a Behavioral Model of "Positive Friction" in Human-AI. arXiv:2402.09683.
+8. Imai, S., İnan, M., & Alikhani, M. (2026). From Task Success to Productive Success: Evaluating Human-AI Collaboration by Quality and Cost. arXiv:2609.21117 [cs.CL]. EMNLP 2026.
+9. Yu, S., Cheng, M., Jabbar, A., Sucholutsky, I., Collins, K. M., Jurafsky, D., & Hawkins, R. D. (2026). Cognitive offloading and the speedup illusion in human-AI interaction. arXiv:2605.23177 [cs.CY]. CogSci 2026.
+10. White, M., Rose, M., Buckman, M., McDonnell, A., Ortega, F., & Trinkenreich, B. (2026). Feeling Easier, Working Harder: Cognitive Load in AI-Assisted Code Comprehension. arXiv:2611.12019 [cs.SE]. ICSE 2027.
+11. He, H., Agarwal, S., Denisov-Blanch, Y., Azaletskiy, P., Koyejo, S., & Vasilescu, B. (2026). AI Writes Faster Than Humans Can Review: A Longitudinal Study of an Enterprise "2×" Mandate. arXiv:2607.01904 [cs.SE]. CMU / Stanford, 2026.
+12. Chen, Z., & Schmidt, R. (2024). Exploring a Behavioral Model of "Positive Friction" in Human-AI Interaction. arXiv:2402.09683 [cs.HC]. HCII 2024, Springer LNCS 14713.
 
-*References 8–12: author names marked `[TBD]` to be completed from the corresponding arXiv pages before submission.*
+*References 8–12 are verified author lists (v2.5). Full-text verification of these five papers: ∅ (see Section 6.4).*
 
 ---
 
