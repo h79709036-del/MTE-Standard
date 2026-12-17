@@ -1,0 +1,2 @@
+mte_logger_version,session_id,participant_code,tool,level,start,end,t_active_s,turns_recorded,turns_unrecorded,coverage,tau_E_s,tau_E_partial,median_turn_s,self_estimate_s,self_over_logged,idle_rule,method,compose_s,wait_s,review_s,rework_s,other_s,pause_s,rework_share_interpretive
+0.2,09150f,P01a,ChatGPT,2,2026-12-17T19:37:31+01:00,2026-12-17T19:52:36+01:00,905,5,0,1,181,no,153.6,∅,∅,manual pause only,timer,267.2,414,223.8,0,0,0,0
