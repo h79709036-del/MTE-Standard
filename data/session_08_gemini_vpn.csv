@@ -1,0 +1,9 @@
+mte_logger_version,session_id,participant_code,tool,level,start,end,t_active_s,turns_recorded,turns_unrecorded,coverage,tau_E_s,tau_E_partial,median_turn_s,self_estimate_s,self_over_logged,idle_rule,method,compose_s,wait_s,review_s,rework_s,other_s,pause_s,rework_share_interpretive
+0.2,9d03a9,پدر,Gemini with vpn,2,2026-12-16T23:08:58+03:30,2026-12-16T23:09:32+03:30,34.6,1,0,1,34.6,no,34.6,∅,∅,manual pause only,timer,11.8,18,4.8,0,0,0,0
+
+session_id,seq,timestamp,event,state_after
+9d03a9,1,2026-12-16T23:08:58+03:30,start,compose
+9d03a9,2,2026-12-16T23:09:00+03:30,compose,compose
+9d03a9,3,2026-12-16T23:09:10+03:30,sent,wait
+9d03a9,4,2026-12-16T23:09:28+03:30,arrived,review
+9d03a9,5,2026-12-16T23:09:32+03:30,end,ended
