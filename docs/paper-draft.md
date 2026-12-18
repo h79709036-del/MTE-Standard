@@ -16,6 +16,7 @@
 - **Related work integration:** Kadowaki and Lee in Section 6.1; Al-Mutairi in Section 6.2.
 - **Limitations:** Logger bug, H saturation, ∅ self_over_logged.
 - **Future Work:** Continuity Overhead, H for larger datasets, Calibration Gap, Logger v0.3.
+- **Added Section 6.5 (Convergent Preprint Proposals) and References [16]–[17] (He et al., Salama).**
 
 ---
 
@@ -328,7 +329,17 @@ MTE is proposed as that standard. It is not a new theory of human–AI collabora
 
 **Open question retained as ∅:** arXiv:2609.21117, arXiv:2605.23177, arXiv:2607.01904 report group-level effects (N=1237, N=802, etc.), whereas MTE is currently a two-participant pilot (N=2). Whether session-level τ_E distributions reproduce those group-level effects is not yet established.
 
-**Verification note (v2.7).** Analyses in 6.1–6.4 use paper abstracts/summaries; full-text verification of the five cited arXiv papers: ∅. Author names in References 8–12 are verified (v2.5). References 13–15 were verified against Zenodo pages by the author (2026-12-19). Theorem cross-reference (Section 6.4 → theory appendix) remains to be verified: ∅.
+**Verification note (v2.7).** Analyses in 6.1–6.4 use paper abstracts/summaries; full-text verification of the five cited arXiv papers: ∅. Author names in References 8–12 are verified (v2.5). References 13–15 were verified against Zenodo pages by the author (2026-12-19). References 16–17 are TechRxiv preprints (not peer-reviewed) and are cited as convergent proposals only. Theorem cross-reference (Section 6.4 → theory appendix) remains to be verified: ∅.
+
+### 6.5 Convergent Preprint Proposals (Non-Peer-Reviewed)
+
+Two TechRxiv preprints (not peer-reviewed as of 2026-12-19) propose constructs that align with MTE's direction:
+
+He et al. (2026) [16] propose Time-To-Acceptance (TTA) — the time until AI output is accepted under a documented acceptance test — and the Human-AI Productivity Card (HAP Card) as a lightweight reporting artifact. TTA operates at the task level (complementary to τ_E's session-level granularity) and could serve as an outcome metric for dominance reporting (Section 3, Remark). HAP Card is a reporting standard, not a raw logger; it is a candidate for MTE Level 4 integration. The formal relationship between TTA and τ_E is not yet established.
+
+Salama (2026) [17] proposes the Collaboration Protocol with measurable constructs: Intent Control Degree (ICD, 0.0–1.0), Intent Fidelity Index (IFI), and Context Roots (CR). IFI measures intent preservation across interactions — a candidate outcome dimension distinct from quality q. CR anchors ambiguity in interaction history, conceptually related to MTE's proposed "continuity overhead" (Section 10) but not equivalent: CR is a structural mechanism, continuity overhead is a temporal cost. Whether IFI correlates with q remains an open empirical question.
+
+These preprints are cited as convergent proposals, not as validated evidence. MTE's core claims do not depend on them.
 
 ---
 
@@ -417,8 +428,10 @@ This work received no external funding.
 13. Kadowaki, N. (2026). Human-on-the-Loop: A Theory of Oversight Capacity, Its Failure Modes, and the Non-Delegable Residual in the Age of AI Agents. VURA Working Paper Series, No. 8, ISSN 2761-011X. DOI: 10.5281/zenodo.21971214.
 14. Al-Mutairi, N. F. (2026). Desk Power and Concurrent Human-Speed Workflows: A Dual-Metric Framework for AI Infrastructure Decision-Making. International Journal of Engineering Research and Reviews, 14(2), 10–16. ISSN 2348-697X (Online). DOI: 10.5281/zenodo.20408317.
 15. Lee (2026). Toward an AI Personalization Index: A 157-Day Single-User Case Study. DOI: 10.5281/zenodo.19433655.
+16. He, C., Zhou, X., Wang, D., Xu, H., Liu, W., & Miao, C. (2026). Human-AI productivity claims should be reported as time-to-acceptance under explicit acceptance tests. TechRxiv. DOI: 10.36227/techrxiv.177040595.50580086.
+17. Salama, M. (2026). The Collaboration Protocol: Silent Intent Inference as an Accountability Challenge in Human-LLM Interaction. TechRxiv. DOI: 10.36227/techrxiv.177006153.39365379.
 
-*References 8–12 are verified author lists (v2.5). References 13–15 verified against Zenodo pages on 2026-12-19 (v2.7). Full-text verification of references 8–12: ∅.*
+*References 8–12 are verified author lists (v2.5). References 13–15 verified against Zenodo pages on 2026-12-19 (v2.7). References 16–17 are TechRxiv preprints (not peer-reviewed). Full-text verification of references 8–12: ∅.*
 
 *Note on [15]: Zenodo lists the creator as "1. Independent Researcher"; the family name "Lee" is inferred from the deposited file names (Lee_2026_AI_Personalization_Index_v3.pdf). Given name: ∅.*
 
