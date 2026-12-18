@@ -1,11 +1,11 @@
 # Theoretical Appendix: Level-4 Constructs, Propositions, and Prospective Designs
 
-**Status:** Companion appendix to MTE Pilot Paper Draft v2.3 — NOT validated in the pilot  
+**Status:** Companion appendix to MTE Pilot Paper Draft v2.7 — NOT validated in the pilot  
 **Author:** Mahmoud Reza Abdi (Independent Researcher)  
 **Date:** December 2026  
 **Repository:** https://github.com/h79709036-del/MTE-Standard
 
-This appendix collects theoretical constructs moved out of the main paper to keep the N=1 feasibility pilot lean. None of the results below are empirically validated in the 8-session pilot.
+This appendix collects theoretical constructs moved out of the main paper to keep the feasibility pilot lean. None of the results below are empirically validated in the two-participant, 10-session pilot.
 
 ---
 
@@ -27,11 +27,11 @@ lim_{K→∞} E[τ_E − C_true/K] = ν.
 
 ---
 
-## A.3 Efficiency of τ_E as a Time Estimator (Conditional)
+## A.3 Exponential Benchmark Case (Conditional)
 
-**Proposition 2.** Conditionally on D_i ~ Exp(μ) i.i.d., τ_E = t_span/K is the Minimum Variance Unbiased Estimator of mean time per turn, attaining the Cramér–Rao lower bound Var(μ̂) ≥ μ²/K.
+**Remark 1 (Exponential Benchmark Case).** Under the idealized assumption D_i ~ Exp(μ) i.i.d., τ_E = t_span/K attains the Cramér–Rao lower bound Var(μ̂) ≥ μ²/K as the Minimum Variance Unbiased Estimator of mean time per turn.
 
-*Fence.* This result holds only under the exponential assumption. Empirical inter-turn durations in human–AI interaction are typically heavy-tailed (log-normal or Pareto); under those families the sample mean is not MVUE and estimator efficiency is family-dependent. Proposition 2 is a benchmark case only.
+*Fence.* This result holds only under the exponential assumption. Empirical inter-turn durations in human–AI interaction are typically heavy-tailed (log-normal or Pareto); under those families the sample mean is not MVUE and estimator efficiency is family-dependent. Remark 1 is a benchmark case only.
 
 ---
 
@@ -53,7 +53,7 @@ Thus τ_E is the degenerate, unnormalized, quality-blind, turn-rate limit of M*.
 
 ## A.5 Prospective Causal Identification of t_base (Design Only)
 
-> With N = 8 self-study sessions, no causal identification is claimed. This subsection specifies a prospective design.
+> With N = 2 (10 sessions, including 8 self-study sessions), no causal identification is claimed. This subsection specifies a prospective design.
 
 **Theorem 3 (Back-Door Identification of t_base — design condition).** Under a structural causal model with V = {X (AI usage), T (time), Q (quality), C (cognitive cost)}, if a set of observed pre-treatment covariates Z (e.g., task type, user expertise) satisfies the back-door criterion relative to (X, T), then:
 
@@ -67,7 +67,7 @@ Identification additionally requires unconfoundedness and positivity. In human�
 
 > Idealized bound: K(x|y) is uncomputable (Chaitin); L_θ(x|y) is an empirical proxy, not the bound itself. The link between algorithmic complexity and human cognitive cost is a modeling assumption, not a proven theorem.
 
-**Theorem 4 (Algorithmic Lower Bound — Modeling Assumption).** Let task x have intrinsic Kolmogorov complexity K(x), and AI output y have conditional complexity K(y|x). A human cognitive processor H acting as a prefix-free Turing transducer must supply a cognitive witness w such that M_H(y, w) = x*. The minimum cognitive work satisfies:
+**Modeling Assumption 1 (Algorithmic Lower Bound on Cognitive Cost).** We model the minimum cognitive work as bounded below by the algorithmic complexity that the AI fails to resolve. Let task x have intrinsic Kolmogorov complexity K(x), and AI output y have conditional complexity K(y|x). A human cognitive processor H acting as a prefix-free Turing transducer must supply a cognitive witness w such that M_H(y, w) = x*. The minimum cognitive work satisfies:
 
 W_min(x, y) ≥ c · K(x | y) = c · (K(x) − I_K(x:y)) − O(1), where c = η_H / κ_H > 0.
 
@@ -86,9 +86,9 @@ L_θ(x|y) = −Σ log₂ P_θ(x_t | x_{<t}, y).
 3. Friction vs engagement: mandatory friction (rework, wait) is not yet separated from voluntary engagement (compose, review).
 4. φ/ρ/δ: conceptual variables for friction (φ), alignment (ρ), and context decay (δ) have no mathematical formula yet.
 5. Timer imprecision: timings come from manual button presses and browser timers; sub-second precision is not claimed.
-6. Self-report bias: participant and researcher are the same person; independent participants and inter-rater agreement are needed.
+6. Self-report bias: participant and researcher are the same person for 8 of 10 sessions; independent participants and inter-rater agreement are needed.
 7. Counterfactual baseline: t_base is not measured; Theorem 3 is a prospective design.
-8. Algorithmic bound: Theorem 4 is an idealized assumption with an uncomputable K and a proxy L_θ.
+8. Algorithmic bound: Modeling Assumption 1 is an idealized assumption with an uncomputable K and a proxy L_θ. The link to human verification cost is ∅.
 9. Agentic instability: in agentic workflows one human prompt may trigger N internal tool calls; T stays 1 while wait time grows. Level 4 addresses this via task-completion normalization.
 10. Multi-task sessions: not tested; session_id/task_id separation deferred.
 
