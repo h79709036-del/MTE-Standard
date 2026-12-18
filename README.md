@@ -2,10 +2,10 @@
 
 **Author:** Mahmoud Reza Abdi (Independent Researcher)  
 **License:** MIT  
-**Status:** Active Development | Pilot Phase (v2.2 Draft)  
+**Status:** Active Development | Pilot Phase (v2.7 Draft)  
 **Spec v1.0:** https://doi.org/10.5281/zenodo.25091078  
 **Critique / Article v1.1:** https://doi.org/10.5281/zenodo.25159860  
-**Paper Draft v2.2:** [docs/paper-draft.md](docs/paper-draft.md)  
+**Paper Draft v2.7:** docs/paper-draft.md  
 **Repository:** https://github.com/h79709036-del/MTE-Standard
 
 ---
@@ -30,10 +30,10 @@ MTE (Machine-Time Equivalent) is a measurement standard for human time in human�
 
 ## Pilot Study
 
-- **8 sessions**, N=1 (self-study), 3 tools (Qwen, DeepSeek, Gemini)
-- **Raw data:** [data/](data/) folder
-- **Paper draft:** [docs/paper-draft.md](docs/paper-draft.md)
-- **Key finding:** Sessions 7 vs 8 (identical τ_E, opposite state distributions) empirically validate the Non-Identifiability Theorem
+- **10 sessions, N=2 (two participants), 4 tools** (Qwen, DeepSeek, Gemini, ChatGPT)
+- **Raw data:** data/ folder (selected sessions; see paper for full table)
+- **Paper draft:** docs/paper-draft.md
+- **Key finding:** Sessions 7 vs 8 (comparable τ_E, opposite state distributions) **illustrate** the Non-Identifiability Theorem.
 
 ---
 
@@ -46,13 +46,14 @@ Offline single-file HTML tool. No installation, no server, no data leaves device
 
 ---
 
-## Theoretical Foundations (v2.2)
+## Theoretical Foundations (v2.7)
 
 - **Theorem 1:** Non-Identifiability of C_true from timestamp telemetry
 - **Theorem 2:** Fragmentation Inversion of τ_E
 - **Theorem 3:** Back-Door causal identification of t_base (prospective design)
 - **Theorem 4:** Algorithmic lower bound W_min ≥ c·K(x|y) (modeling assumption)
 - **M* and Ω*:** Level-4 theoretical constructs (not computed in pilot)
+- **State Diversity Index (H):** descriptive, non-evaluative; bounded by log₂(6)
 
 ---
 
@@ -60,7 +61,7 @@ Offline single-file HTML tool. No installation, no server, no data leaves device
 
 | Level | Focus | Status |
 |-------|-------|--------|
-| 0 | τ_E, t_active, T, T_∅, ∅ protocol | ✅ Pilot complete |
+| 0 | τ_E, t_active, T, T_∅, ∅ protocol | ✅ Pilot complete (10 sessions, N=2) |
 | 1 | idle_cap, median_turn_s, coverage | 🔜 Planned |
 | 2 | τ_friction, τ_engagement (state separation) | 🔜 Planned |
 | 3 | quality_factor, τ_E_adjusted | 🔜 Planned |
@@ -80,7 +81,7 @@ A one-page profile for logging MTE-compatible human time in MLflow traces. Maint
 
 - MTE Standard v1.0 — DOI: 10.5281/zenodo.25091078
 - MTE v1.1 (When the Machine Takes Our Time) — DOI: 10.5281/zenodo.25159860
-- Paper Draft v2.2 — [docs/paper-draft.md](docs/paper-draft.md) (Working Draft, NOT ready for citation)
+- Paper Draft v2.7 — docs/paper-draft.md (Working Draft, NOT ready for citation)
 
 ---
 
@@ -88,4 +89,4 @@ A one-page profile for logging MTE-compatible human time in MLflow traces. Maint
 
 Feedback and critique are welcome. Please open an issue or send a note.
 
-*"این نشد بعدی"*
+"این نشد بعدی"
