@@ -1,31 +1,21 @@
 # A Two-Participant Pilot of the Machine-Time Equivalent (MTE) Convention
 
-**Status:** Working Draft v2.6 — NOT ready for citation  
+**Status:** Working Draft v2.7 — NOT ready for citation  
 **Author:** Mahmoud Reza Abdi (Independent Researcher)  
 **Date:** December 2026  
 **Repository:** https://github.com/h79709036-del/MTE-Standard  
 **Companion theory appendix:** docs/theory-appendix.md  
-**Locked prior draft:** Release paper-v2.5-draft  
-**Keywords:** human–AI interaction, time-on-task, measurement convention, ∅ protocol, single-participant pilot, cognitive cost identifiability, cross-participant validation
+**Locked prior draft:** Release paper-v2.6-draft  
+**Keywords:** human–AI interaction, time-on-task, measurement convention, ∅ protocol, two-participant pilot, cognitive cost identifiability, cross-participant validation, state diversity
 
-**Changes v2.5 → v2.6:**
-- Added two sessions from independent participant P01 (Charlotte): P01 (Level 1, ChatGPT Instant/Medium) and P01a (Level 2, ChatGPT High). Pilot moves from N=1 to N=2 participants.
-- Abstract: "single-participant pilot" → "two-participant pilot"; "8 sessions, 3 tools" → "10 sessions, 4 tools, 2 participants"; added one sentence on Level 1 vs. Level 2 comparison from P01.
-- Section 2.2: participant count updated; added cross-device logging note.
-- Section 4.1: added P01 and P01a rows; updated Note with N=10 / N=9 complete and P01-specific observations.
-- Section 4.2: recomputed means/medians for N=10 (all) and N=9 (complete only); state metrics now N=9 (all state sessions) with complete-only state values in note.
-- Section 4.3: aggregate shares updated; distribution of dominant states recomputed.
-- Section 4.4: unchanged.
-- Section 4.5: unchanged.
-- Section 4.6: unchanged.
-- **Section 4.7 (new):** Finding 5 — Cross-Participant Validation.
-- **Section 4.8 (new):** Finding 6 — UX Observations from P01.
-- Section 5: added Level 1 reliability, "Answer arrived" ambiguity, cross-device timing lag, cognitive-overload missed state transitions.
-- Section 6.1: added reference to P01 UX observations as cross-participant validation of Level 2 necessity.
-- Section 8: added data/session_p01_chatgpt_level1.csv and data/session_p01a_chatgpt_level2.csv.
-- Section 10: multi-participant target updated (N=10 from 2 now met; next target ≥ 20 from ≥ 4).
-- Acknowledgments: added thanks to participant P01.
-- Keywords: added "cross-participant validation".
+**Changes v2.6 → v2.7:**
+- **Logger bug fix:** Session 6 τ_E corrected (13.8 → 10.35 s). Ripple updates in Abstract, Table 4.1, Table 4.2, and Section 4.6.
+- **State Diversity Index (H):** Added to Symbol Table (2.1), Section 4.1 (new H column), Section 4.2 (H statistics), and Section 4.9 (new).
+- **Dominance reporting:** New Remark after Corollary 1 in Section 3.
+- **New Zenodo references:** [13] Kadowaki (2026), [14] Al-Mutairi (2026), [15] Lee (2026).
+- **Related work integration:** Kadowaki and Lee in Section 6.1; Al-Mutairi in Section 6.2.
+- **Limitations:** Logger bug, H saturation, ∅ self_over_logged.
+- **Future Work:** Continuity Overhead, H for larger datasets, Calibration Gap, Logger v0.3.
 
 ---
 
@@ -35,9 +25,9 @@ Large Language Model (LLM) workflows are measured mainly on machine-side efficie
 
 We formalize a Non-Identifiability Theorem: true cognitive cost C_true is not structurally identifiable from timestamp telemetry alone; additional observations are required, with activity indicators A_t (MTE Level 2) supplying the minimal necessary part. We present a two-participant pilot (10 sessions, 4 tools, 2 participants, MTE Logger v0.2, offline single-file HTML).
 
-Central illustrative evidence: two Gemini/VPN sessions with comparable τ_E (40.2 s vs 34.6 s; both within a 35–40 s band, well inside the session range 13.8–181.0 s) show inverted state distributions (Session 7: 51.6% compose / 11.9% wait / 36.5% review; Session 8: 34.1% compose / 52.0% wait / 13.8% review). One ratio hides opposite human experiences, which is the non-identifiability gap in practice.
+Central illustrative evidence: two Gemini/VPN sessions with comparable τ_E (40.2 s vs 34.6 s; both within a 35–40 s band, well inside the session range 10.35–181.0 s) show inverted state distributions (Session 7: 51.6% compose / 11.9% wait / 36.5% review; Session 8: 34.1% compose / 52.0% wait / 13.8% review). One ratio hides opposite human experiences, which is the non-identifiability gap in practice.
 
-Further observations: aggregate state shares are compose 42.0%, wait 30.5%, review 27.4%; no single state dominates, and review is largest in 2/9 sessions. Rework was recorded as a real zero (not ∅) across all sessions. Network condition and tool identity are confounded in this pilot, so no tool or network effect is claimed. Heavier theoretical constructs (fragmentation inversion, generalized metric M*, Ω*, prospective causal baseline, algorithmic lower bound) are fenced in the companion theory appendix and are not validated here.
+Further observations: aggregate state shares are compose 42.0%, wait 30.5%, review 27.4%; no single state dominates, and review is largest in 2/9 sessions. Rework was recorded as a real zero (not ∅) across all sessions. State Diversity Index H is introduced as a descriptive metric (mean 1.42 bits, range 1.05–1.53) — not evaluative: high-H is not "better than" low-H. Network condition and tool identity are confounded in this pilot, so no tool or network effect is claimed. Heavier theoretical constructs (fragmentation inversion, generalized metric M*, Ω*, prospective causal baseline, algorithmic lower bound) are fenced in the companion theory appendix and are not validated here.
 
 An independent participant P01 recorded two sessions at different MTE levels: a Level 1 session without state decomposition and a Level 2 session with full state decomposition, providing the first cross-participant validation of Corollary 1 (A_t necessary) and of the state taxonomy. This is an operational feasibility pilot; larger-scale validation is required.
 
@@ -86,6 +76,7 @@ The Level 0 formulation τ_E = t_span / T in [5,6] is extended here by idle excl
 | coverage | T / (T + T_∅) | 0/1 |
 | partial | Flag: T_∅ > 0 ⇒ τ_E underestimate | 0 |
 | A_t | Activity indicator (compose, wait, review, rework, other) | 2 |
+| H | State Diversity Index = −Σ pᵢ log₂(pᵢ) | 2 |
 | s_i | Engaged cognitive time in turn i | latent |
 | η_i | Non-cognitive idle/wait duration in turn i | latent |
 | q (scalar) | Accepted output quality ∈ (0,1] | 3–4 |
@@ -93,7 +84,7 @@ The Level 0 formulation τ_E = t_span / T in [5,6] is extended here by idle excl
 | scale | Declared unit / anchor for quality normalization (e.g., quality score range) | 3–4 |
 | C_true | True cognitive cost = Σ s_i | latent |
 
-Level 0: τ_E, T, T_∅, ∅, coverage. Level 1: t_active, idle rule, coverage. Level 2: activity indicator A_t. Level 3–4: quality q, completion Q_comp, and theoretical constructs in the appendix.
+Level 0: τ_E, T, T_∅, ∅, coverage. Level 1: t_active, idle rule, coverage. Level 2: activity indicator A_t and H. Level 3–4: quality q, completion Q_comp, and theoretical constructs in the appendix.
 
 ### 2.2 Pilot Design
 
@@ -133,38 +124,42 @@ The pilot reports descriptive statistics only. Because network condition and too
 
 **Corollary 1 (Minimal Auxiliary Observations).** To identify C_true, the minimal auxiliary set is O_aux ⊇ {A_t, q, scale}. With error-free A_t, s_i = ∫ A_t dt over turn i. MTE Level 2 supplies A_t (necessary); full identification of C_true additionally requires q (Levels 3–4), a declared scale, and Q_comp where task completion is ambiguous.
 
+**Remark (Dominance Reporting).** Because collapsing (τ_E, outcome) into a scalar requires arbitrary weights (Goodhart's law), we adopt dominance reporting: Session A dominates B iff τ_A ≤ τ_B AND Y_A ≥ Y_B, where Y = outcome vector (q, ΔP, Q_comp) from Levels 3–4. The comparison is component-wise: q_A ≥ q_B ∧ ΔP_A ≥ ΔP_B ∧ Q_comp_A ≥ Q_comp_B. Pareto dominance (at least one strict) can be defined on top of this. Since these outcomes are not measured in the pilot, this is a design principle for future work, not an empirical claim.
+
 ---
 
 ## 4. Results
 
 ### 4.1 Summary Table
 
-| Session | Tool | Network | T | T_∅ | coverage | τ_E (s) | partial | Wait % | Review % | Compose % | Pause % / Other % |
-|---------|------|---------|---|-----|----------|---------|---------|--------|----------|-----------|-------------------|
-| 1 | Qwen | VPN | 1 | 0 | 1.00 | 30.8 | no | 41.0 | 13.0 | 46.0 | 0 / 0 |
-| 2 | Qwen | VPN | 1 | 0 | 1.00 | 61.3 | no | 50.0 | 21.7 | 28.5 | 0 / 0 |
-| 3 | Qwen | VPN | 2 | 0 | 1.00 | 119.5 | no | 25.2 | 51.0 | 23.7 | 0 / 0 |
-| 4 | DeepSeek | Direct | 4 | 0 | 1.00 | 60.4 | no | 19.2 | 41.7 | 39.1 | 0 / 0 |
-| 5 | DeepSeek | Direct | 1 | 0 | 1.00 | 31.1 | no | 18.3 | 31.5 | 50.2 | 0 / 0 |
-| 6 | DeepSeek | Direct | 3 | 1 | 0.75 | 13.8 | yes | 11.4 | 13.0 | 75.5 | 0 / 0 |
-| 7 | Gemini | VPN | 2 | 0 | 1.00 | 40.2 | no | 11.9 | 36.5 | 51.6 | 0 / 0 |
-| 8 | Gemini | VPN | 1 | 0 | 1.00 | 34.6 | no | 52.0 | 13.8 | 34.1 | 0 / 0 |
-| P01 | ChatGPT | Direct | 7 | 0 | 1.00 | 128.9 | no | ∅ | ∅ | ∅ | 14.8 / ∅ |
-| P01a | ChatGPT | Direct | 5 | 0 | 1.00 | 181.0 | no | 45.7 | 24.7 | 29.5 | 0 / 0 |
+| Session | Tool | Network | T | T_∅ | coverage | τ_E (s) | partial | H (bits) | Wait % | Review % | Compose % | Pause % / Other % |
+|---------|------|---------|---|-----|----------|---------|---------|----------|--------|----------|-----------|-------------------|
+| 1 | Qwen | VPN | 1 | 0 | 1.00 | 30.8 | no | 1.43 | 41.0 | 13.0 | 46.0 | 0 / 0 |
+| 2 | Qwen | VPN | 1 | 0 | 1.00 | 61.3 | no | 1.49 | 50.0 | 21.7 | 28.5 | 0 / 0 |
+| 3 | Qwen | VPN | 2 | 0 | 1.00 | 119.5 | no | 1.49 | 25.2 | 51.0 | 23.7 | 0 / 0 |
+| 4 | DeepSeek | Direct | 4 | 0 | 1.00 | 60.4 | no | 1.51 | 19.2 | 41.7 | 39.1 | 0 / 0 |
+| 5 | DeepSeek | Direct | 1 | 0 | 1.00 | 31.1 | no | 1.47 | 18.3 | 31.5 | 50.2 | 0 / 0 |
+| 6 | DeepSeek | Direct | 3 | 1 | 0.75 | 10.35 | yes | 1.05 | 11.4 | 13.0 | 75.5 | 0 / 0 |
+| 7 | Gemini | VPN | 2 | 0 | 1.00 | 40.2 | no | 1.39 | 11.9 | 36.5 | 51.6 | 0 / 0 |
+| 8 | Gemini | VPN | 1 | 0 | 1.00 | 34.6 | no | 1.41 | 52.0 | 13.8 | 34.1 | 0 / 0 |
+| P01 | ChatGPT | Direct | 7 | 0 | 1.00 | 128.9 | no | ∅ | ∅ | ∅ | ∅ | 14.8 / ∅ |
+| P01a | ChatGPT | Direct | 5 | 0 | 1.00 | 181.0 | no | 1.53 | 45.7 | 24.7 | 29.5 | 0 / 0 |
 
-*Note.* Sessions 1–8: author. Sessions P01, P01a: independent participant P01 (Charlotte). P01 was recorded at MTE Level 1 (no state tracking; state columns are ∅); pause 14.8% was button-testing, not work interruption; T may be inflated (see Section 4.8). P01a was recorded at Level 2; the participant reported missing state transitions under cognitive load (Section 4.8). Rounding produces ±0.2% sums (e.g., S2 100.2%, S8 99.9%); rework = 0 and pause = 0 in sessions 1–8. Session 6 shares from raw CSV. Session 6 is partial (coverage = 0.75, T_∅ = 1). All sessions N=10. Complete sessions only (n=9, excluding S6): mean τ_E 76.4 s; median 60.4 s. The range 13.8–181.0 s includes Session 6 (partial); the n=9 mean and median exclude it.
+*Note.* Sessions 1–8: author. Sessions P01, P01a: independent participant P01 (Charlotte). P01 was recorded at MTE Level 1 (no state tracking; state columns and H are ∅); pause 14.8% was button-testing, not work interruption; T may be inflated (see Section 4.8). P01a was recorded at Level 2; the participant reported missing state transitions under cognitive load (Section 4.8). Rounding produces ±0.2% sums (e.g., S2 100.2%, S8 99.9%); rework = 0 and pause = 0 in sessions 1–8. Session 6 shares from raw CSV. Session 6 is partial (coverage = 0.75, T_∅ = 1); its τ_E shown (10.35 s) is the corrected value per t_active / (T + T_∅), replacing the buggy CSV value (13.8 s) — see Section 5, Limitation L11. All sessions N=10. Complete sessions only (n=9, excluding S6): mean τ_E 76.4 s; median 60.4 s. The range 10.35–181.0 s includes Session 6 (partial); the n=9 mean and median exclude it.
 
 ### 4.2 Descriptive Statistics
 
 | Metric | N | Mean | Median | Range |
 |--------|---|------|--------|-------|
-| τ_E (s) — all sessions | 10 | 70.2 | 50.3 | 13.8–181.0 |
+| τ_E (s) — all sessions | 10 | 69.8 | 50.3 | 10.35–181.0 |
 | τ_E (s) — complete only (excl. S6) | 9 | 76.4 | 60.4 | 30.8–181.0 |
 | Wait % — all state sessions | 9 | 30.5 | 25.2 | 11.4–52.0 |
 | Review % — all state sessions | 9 | 27.4 | 24.7 | 13.0–51.0 |
 | Compose % — all state sessions | 9 | 42.0 | 39.1 | 23.7–75.5 |
+| H (bits) — all Level 2 sessions | 9 | 1.42 | 1.47 | 1.05–1.53 |
+| H (bits) — complete only (excl. S6) | 8 | 1.47 | 1.48 | 1.39–1.53 |
 
-*State-metrics note.* State metrics are N=9 (8 v2.5 state sessions + P01a; P01 is Level 1 with no state data). Complete-only state values (n=8, excluding S6 partial): Wait mean 32.9, median 33.1; Review mean 29.2, median 28.1; Compose mean 37.8, median 36.6.
+*State-metrics note.* State metrics are N=9 (8 author sessions + P01a; P01 is Level 1 with no state data). Complete-only state values (n=8, excluding S6 partial): Wait mean 32.9, median 33.1; Review mean 29.2, median 28.1; Compose mean 37.8, median 36.6. H uses the same n=9 / n=8 split; see Section 4.9 for saturation and bias notes.
 
 ### 4.3 Finding 1: No Single State Dominates
 
@@ -185,7 +180,7 @@ This pair is illustrative evidence consistent with Theorem 1: a single ratio can
 
 ### 4.6 Finding 4: Rework = 0 and ∅ in Practice
 
-Rework was recorded as 0 in all sessions with state tracking (a real zero: the button was actively not pressed). Session 6 has T_∅ = 1: coverage 0.75, τ_E 13.8 s, partial = yes. Treating that turn as zero would have distorted the mean human time per turn; the ∅ protocol prevented that.
+Rework was recorded as 0 in all sessions with state tracking (a real zero: the button was actively not pressed). Session 6 has T_∅ = 1: coverage 0.75, τ_E 10.35 s, partial = yes. Treating that turn as zero would have distorted the mean human time per turn; the ∅ protocol prevented that.
 
 ### 4.7 Finding 5: Cross-Participant Validation
 
@@ -197,7 +192,7 @@ Participant P01 (Charlotte) recorded two sessions at different MTE levels using 
 Observations:
 
 1. **Wait-dominant pattern is cross-participant.** P01a's wait share (45.7%) is in the upper range of the pilot's wait distribution (11.4–52.0%) and is closer to S8 (52.0%) than to S7 (11.9%). With N=1 independent participant, this is illustrative consistency, not replication: it shows that high-wait patterns are not unique to the author's sessions.
-2. **τ_E varies widely across participants.** Range 34.6 s (S8) to 181.0 s (P01a). Inter-participant variability is comparable to inter-session variability within one participant (13.8–119.5 s from the author alone).
+2. **τ_E varies widely across participants.** Range 30.8 s (complete-only minimum) to 181.0 s (P01a). Inter-participant variability is comparable to inter-session variability within one participant (30.8–119.5 s from the author alone, complete-only).
 3. **Level 1 vs. Level 2 distinction is empirically meaningful.** P01 (Level 1) yields τ_E but no state decomposition; P01a (Level 2) yields full decomposition. This is direct evidence for Corollary 1 (A_t is necessary for C_true) and confirms that a Level 1 session cannot distinguish high-wait from high-compose experience.
 4. **Missed state transitions.** P01a's participant reported forgetting to press buttons during high cognitive engagement. The state sum reaches 100% of t_active, so the misclassification is between states (e.g., time spent monitoring attributed to wait rather than review) rather than a gap in coverage. This is a known usability risk for real-world logging.
 5. **T may be inflated in P01.** Participant reported pressing "Prompt sent" multiple times due to lack of visual feedback. If true T < 7, real τ_E > 128.9. Direction: τ_E is a lower bound in P01.
@@ -219,6 +214,45 @@ Implications for the roadmap:
 - Single-device mode should be recommended; cross-device adds a timing lag.
 - A "reminder" feature or manual fallback for missed state transitions is needed.
 
+### 4.9 State Diversity Index (H)
+
+The State Diversity Index is defined over the state shares p_i within a session as the Shannon entropy of the state distribution:
+
+    H = −Σ_i p_i log₂(p_i)
+
+where the sum runs over the states with p_i > 0 (compose, wait, review, rework, other, pause). H is expressed in bits.
+
+**Interpretation.** H measures activity-profile diversity: how spread the session's time is across states. It is **descriptive, not evaluative**. A high-H session is not "more aware" or "more engaged" than a low-H session; a low-H session is not "more focused" or "worse." H does not measure cognitive depth, task quality, or user experience. It is a diversity index on the state vector, in the sense of Shannon (1948) and of policy entropy in reinforcement learning.
+
+**Computed values (all 9 Level 2 sessions):**
+
+| Session | H (bits) |
+|---------|----------|
+| S1 | 1.43 |
+| S2 | 1.49 |
+| S3 | 1.49 |
+| S4 | 1.51 |
+| S5 | 1.47 |
+| S6 | 1.05 |
+| S7 | 1.39 |
+| S8 | 1.41 |
+| P01a | 1.53 |
+
+**Summary statistics:**
+
+- n=9 (all Level 2): mean 1.42, median 1.47
+- n=8 (complete only, excluding S6): mean 1.47, median 1.48
+- Range: 1.05–1.53 bits
+
+**Caveats (also listed in Section 5):**
+
+1. **Narrow range.** With rework = 0 and pause = 0 in the pilot, effective state count is 3 per session. Max H for 3 states is log₂(3) ≈ 1.58 bits; the observed range 1.05–1.53 sits close to this ceiling. H will become more informative in real sessions where rework > 0 and pause > 0.
+2. **Saturation.** Max H for the full 6-state set is log₂(6) ≈ 2.58 bits. Very diverse sessions cannot exceed this; H is a bounded quantity.
+3. **Miller-Madow bias.** For short sessions with few transitions, the plug-in entropy estimator is biased downward. The bias is bounded by (|states|−1)/(2n), where n is the number of observed state-transitions. With typical pilot session sizes, this bias is ~0.1–0.2 bits — comparable to the observed spread. H values reported here are raw plug-in estimates, not bias-corrected.
+4. **Session 6 partial.** S6's H (1.05 bits) is computed from the recorded state shares; it is independent of the τ_E correction applied to S6 in v2.7.
+
+**Not evaluated.** H is not correlated with task quality q, task progress ΔP, or subjective engagement in the pilot. Whether H is a useful predictor of those outcomes is an open question retained as ∅. The dominance reporting principle in Section 3 (Remark) does not include H; H is a Level 2 descriptor of activity diversity, not part of the outcome vector Y.
+
 ---
 
 ## 5. Limitations
@@ -235,6 +269,9 @@ Primary limitations of this pilot:
 8. **"Answer arrived" protocol ambiguity**: first token vs. end of streaming not resolved.
 9. **Cross-device timing lag**: P01's phone/laptop logging may introduce offset.
 10. **Cognitive overload causes missed state transitions**: P01a participant report; affects state distribution classification, not coverage (states sum to 100%).
+11. **Logger bug in tau_E_s**: The `tau_E_s` column in CSV exports divides by T only, not (T + T_∅). Only Session 6 is affected in the pilot (T_∅ = 0 for all other sessions). Session 6's correct τ_E is 10.35 s (was 13.8 s in v2.6). Fix planned for Logger v0.3.
+12. **H saturation and bias**: State Diversity Index saturates at log₂(6) ≈ 2.58 bits; the effective state count in the pilot is 3, so H clusters in a narrow range (1.05–1.53 bits). Miller-Madow bias in short sessions is ~0.1–0.2 bits. H is a descriptive index of activity diversity, not a measure of cognitive depth, quality, or awareness.
+13. **self_over_logged ∅ for P01**: Calibration gap between self-estimated and logged time is not computed for P01's sessions; author sessions require extraction. Deferred to Future Work (v2.8+).
 
 Extended theoretical and technical limitations (fragmentation inversion, idle implementation gap, friction/engagement separation, timer imprecision, self-report bias, agentic instability, multi-task boundaries) are listed in the companion theory appendix.
 
@@ -246,6 +283,8 @@ Extended theoretical and technical limitations (fragmentation inversion, idle im
 
 Existing work establishes that AI assistance reallocates work time without reliably reducing it. Mozannar et al. (CHI 2024) introduced the CUPS taxonomy and reported verification as a substantial share of programmer time in AI-assisted coding. METR (2025) ran a randomized controlled trial with 16 experienced open-source developers and 246 tasks, finding a 19% slowdown despite a perceived 20% speedup. Two further studies extend this picture. arXiv:2605.23177 (N=1237) reports no difference in actual completion time between independent and AI-assisted tasks, while participants predict AI to be substantially faster; effort and time dissociate, and the speedup is largely subjective. arXiv:2607.01904 (802 developers, 196,212 pull requests) reports that AI roughly doubled PR throughput, but reviewer load per PR also doubled and automated review overtook human review — the adoption cost fell on review, not on generation.
 
+Recent Zenodo work extends this line. Kadowaki (2026) [13] formalizes oversight as a consumable resource bounded by "interaction time" and "context re-acquisition cost", arguing that when arrival rates exceed capacity oversight becomes insolvent. This is direct support for the need for a standardized interaction-time convention such as MTE's τ_E. The mapping between Kadowaki's "context re-acquisition cost" and MTE's proposed "continuity overhead" concept (Section 10) is suggestive, not established; the exact mapping is ∅. Lee (2026) [15] presents a 157-day single-user (N=1) longitudinal case study on personalization, reporting "context re-explanations" of 5–7 per new session vs 0–1 for established sessions and "correction requests" of 20–25 vs 2–5. This provides a methodological precedent for N=1 longitudinal pilots in this space — not a validation of N=1 methodology in general. Lee's "context re-explanations" quantify the continuity overhead proposed in Section 10; the construct (personalization index) is not directly comparable to τ_E.
+
 MTE complements these studies with a lightweight session-level disclosure convention rather than an instrumented lab setting, and its state decomposition (compose / wait / review / rework) makes the redistribution visible: the same throughput gain cited in arXiv:2607.01904 corresponds, in the pilot, to a review-share of 13–51% across sessions and a dominant-compose/dominant-wait split across sessions with comparable aggregate τ_E (Section 4.5).
 
 Independent participant P01's UX observations (Section 4.8) — missed state transitions under cognitive load, Level 1's lack of visual feedback, cross-device timing lag — provide cross-participant validation that Level 2 (state decomposition) is necessary for reliable measurement.
@@ -253,6 +292,13 @@ Independent participant P01's UX observations (Section 4.8) — missed state tra
 ### 6.2 Human–AI Interaction Metrics
 
 Recent metrics separate quality from cost. arXiv:2609.21117 defines P_z = z(Q) − z(C), where Q is rubric-scored quality and C is interaction cost, and shows that sessions with identical quality can require very different cost: outcome ratings alone cannot distinguish productive from costly collaboration. arXiv:2611.12019 measures objective cognitive workload with a dual-task probe (tDRT reaction times) and finds that AI assistance increased workload by 11.2% while self-reported workload remained unchanged; verification of AI output was a major hidden cost. arXiv:2402.09683 argues that friction in human–AI interaction can be productive or wasteful and that the two must be distinguished.
+
+Al-Mutairi (2026) [14] proposes "Desk Power" (DP) and "Concurrent Human-Speed Workflows" (CHW) as a dual-metric framework for AI infrastructure decisions, using a human baseline of T_h = 0.15 tok/s and a quality correction factor Q. The direction of this work is aligned with MTE's move toward human-equivalent metrics (MTE Levels 3–4). Two caveats apply:
+
+- **Output vs. reading:** T_h measures human output (writing) rate; MTE's t_active includes both composing and reviewing. The two are not directly comparable.
+- **Unit inversion:** T_h is a rate (tok/s, output per time); t_active is a duration (s/turn, time per interaction). They measure inverse dimensions. The relationship between T_h and t_active is ∅.
+
+Q conceptually maps to MTE Level 3 (quality q); the exact mapping is ∅.
 
 Ehsan's notion of the "Algorithmic Imprint" (FAccT 2022) holds that algorithmic harms persist after the algorithm is removed. MTE draws conceptual inspiration from this idea, applying it to the temporal dimension of human–AI interaction. MTE can likewise be read as a form of social transparency (Ehsan et al., CHI 2021) that makes the hidden human cost of AI interactions auditable. We do not claim to extend these works; MTE operationalizes their insights at the session level.
 
@@ -271,18 +317,18 @@ A one-page profile, MTE on MLflow Profile v0.2, was submitted to MLflow (see the
 
 ### 6.4 Positioning
 
-The works above establish the problem: outcome and throughput metrics do not measure human cost (arXiv:2609.21117, arXiv:2607.01904); subjective effort dissociates from measured time (arXiv:2605.23177, arXiv:2611.12019); verification is a hidden cost (arXiv:2611.12019, arXiv:2607.01904); friction can be productive or wasteful (arXiv:2402.09683). What they do not provide is a standard — a fixed set of fields, a ∅-rule, and a state taxonomy that different tools can log identically.
+The works above establish the problem: outcome and throughput metrics do not measure human cost (arXiv:2609.21117, arXiv:2607.01904); subjective effort dissociates from measured time (arXiv:2605.23177, arXiv:2611.12019); verification is a hidden cost (arXiv:2611.12019, arXiv:2607.01904); friction can be productive or wasteful (arXiv:2402.09683); oversight is capacity-bounded (Kadowaki [13]); personalization maintenance consumes measurable continuity overhead (Lee [15]). What they do not provide is a standard — a fixed set of fields, a ∅-rule, and a state taxonomy that different tools can log identically.
 
 MTE is proposed as that standard. It is not a new theory of human–AI collaboration; it is a proposed convention for measuring the human side of it. Its theorems make the limits explicit:
 
 - **Theorem 1** (non-identifiability of C_true from timestamps alone) explains why state separation is necessary — cf. arXiv:2609.21117 and the S7/S8 case.
-- **Theorem 2** (fragmentation inversion; theory appendix) explains why per-turn averages and session-level τ_E can disagree — cf. arXiv:2607.01904 on how aggregated throughput hides distributional cost. `[verify against docs/theory-appendix.md]`
-- **Theorem 3** (back-door identification of t_base; theory appendix) specifies what must be conditioned on for causal claims — cf. the prediction-versus-actual dissociation in arXiv:2605.23177. `[verify against docs/theory-appendix.md]`
-- **Theorem 4** (W_min ≥ c·K(x|y); theory appendix) gives a lower bound on verification cost — arXiv:2611.12019 is an empirical instantiation (verification as the major hidden cost), and arXiv:2402.09683 names the complementary productive-versus-wasteful distinction. `[verify against docs/theory-appendix.md]`
+- **Theorem 2** (fragmentation inversion; theory appendix) explains why per-turn averages and session-level τ_E can disagree — cf. arXiv:2607.01904 on how aggregated throughput hides distributional cost.
+- **Theorem 3** (back-door identification of t_base; theory appendix) specifies what must be conditioned on for causal claims — cf. the prediction-versus-actual dissociation in arXiv:2605.23177.
+- **Theorem 4** (W_min ≥ c·K(x|y); theory appendix) gives a lower bound on verification cost — arXiv:2611.12019 is an empirical instantiation (verification as the major hidden cost), and arXiv:2402.09683 names the complementary productive-versus-wasteful distinction.
 
 **Open question retained as ∅:** arXiv:2609.21117, arXiv:2605.23177, arXiv:2607.01904 report group-level effects (N=1237, N=802, etc.), whereas MTE is currently a two-participant pilot (N=2). Whether session-level τ_E distributions reproduce those group-level effects is not yet established.
 
-**Verification note (v2.6).** Analyses in 6.1–6.4 use paper abstracts/summaries; full-text verification of the five cited papers: ∅. Author names in References 8–12 are verified (v2.5). Theorem cross-reference (Section 6.4 → theory appendix) remains to be verified: ∅.
+**Verification note (v2.7).** Analyses in 6.1–6.4 use paper abstracts/summaries; full-text verification of the five cited arXiv papers: ∅. Author names in References 8–12 are verified (v2.5). References 13–15 were verified against Zenodo pages by the author (2026-12-19). Theorem cross-reference (Section 6.4 → theory appendix) remains to be verified: ∅.
 
 ---
 
@@ -322,16 +368,19 @@ AI tools (Qwen, DeepSeek, Claude, Gemini) were used for code drafting, translati
 - **Level 2:** state separation into τ_friction (rework/wait) and τ_engagement (compose/review); supplies A_t (Corollary 1 necessary part).
 - **Level 3:** quality factor q (self-report 1–5), τ_E,adjusted = τ_E / q; supplies q.
 - **Level 4 (theory appendix):** operationalize M* and Ω* with proxies; address agentic instability; introduce industry-facing "review tax" (human review minutes per 1,000 AI actions).
+- **Continuity Overhead (proposed new state or Level 4 metric):** inspired by Lee [15] ("context re-explanations", "correction requests") and by participant P01's UX feedback. Candidate states: "coordinate" (preparing context for a new session) or "transfer" (moving context between sessions). Kadowaki's "context re-acquisition cost" [13] is a related concept. The exact formalization is ∅.
+- **State Diversity Index (H) for larger datasets:** the pilot's narrow effective state count (3 states) limits H's range (1.05–1.53 bits). H should be recomputed on real sessions where rework > 0 and pause > 0. Whether H correlates with q or ΔP is ∅.
+- **Calibration Gap (self_over_logged):** the ratio ŝ/s between self-estimated and logged time. P01 sessions have ∅ for self_over_logged; author sessions require extraction. Related to METR (2025) and arXiv:2605.23177 (speedup illusion). Deferred to v2.8+.
+- **Logger v0.3:** fix the tau_E_s column to divide by (T + T_∅) not T. Add visual feedback for Level 1. Define "Answer arrived" precisely (first token vs. end of streaming). Add reminder/fallback for missed state transitions.
 - **Prospective causal design:** pre-register covariates Z, crossover design (each tool under VPN and direct), Manski/Rosenbaum sensitivity bounds; no causal claim from N=10.
 - **Multi-participant validation:** N=10 sessions from 2 participants now met (v2.6); next target ≥ 20 sessions from ≥ 4 participants, cross-geography, ≥ 2 raters for inter-rater agreement where possible.
-- **UX improvements (from P01):** add visual feedback for Level 1, define "Answer arrived" precisely (first token vs end of streaming), recommend single-device mode, add reminder/fallback for missed state transitions.
 - **Integration:** explore compatibility with Langfuse, Laminar, and MLflow trace feedback.
 
 ---
 
 ## 11. Conclusion
 
-This N=2 pilot is not generalizability evidence; it tests operationalizability and cross-participant consistency. MTE Logger v0.2 ran without errors across 10 sessions, 4 tools, 2 participants, and mixed network conditions. The most informative result remains negative: comparable τ_E can hide opposite human experiences (S7 vs S8), matching Theorem 1 and motivating Level 2. Independent participant P01's sessions validate the state taxonomy across participants and demonstrate empirically that Level 1 (no state tracking) cannot supply state decomposition while Level 2 can — direct evidence for Corollary 1. Claims of review dominance are not supported in aggregate and are reported as such. Next steps are larger multi-participant validation, the prospective causal design, Levels 1–4, and UX fixes from P01.
+This N=2 pilot is not generalizability evidence; it tests operationalizability and cross-participant consistency. MTE Logger v0.2 ran without errors across 10 sessions, 4 tools, 2 participants, and mixed network conditions. The most informative result remains negative: comparable τ_E can hide opposite human experiences (S7 vs S8), matching Theorem 1 and motivating Level 2. Independent participant P01's sessions validate the state taxonomy across participants and demonstrate empirically that Level 1 (no state tracking) cannot supply state decomposition while Level 2 can — direct evidence for Corollary 1. State Diversity Index H is introduced as a descriptive metric of activity diversity; it is not a measure of awareness or cognitive depth, and its range in the pilot is narrow (1.05–1.53 bits) because of the effective 3-state regime. Claims of review dominance are not supported in aggregate and are reported as such. Next steps are larger multi-participant validation, the prospective causal design, Levels 1–4, UX fixes from P01, and the Logger v0.3 bug fix.
 
 ---
 
@@ -365,8 +414,13 @@ This work received no external funding.
 10. White, M., Rose, M., Buckman, M., McDonnell, A., Ortega, F., & Trinkenreich, B. (2026). Feeling Easier, Working Harder: Cognitive Load in AI-Assisted Code Comprehension. arXiv:2611.12019 [cs.SE]. ICSE 2027.
 11. He, H., Agarwal, S., Denisov-Blanch, Y., Azaletskiy, P., Koyejo, S., & Vasilescu, B. (2026). AI Writes Faster Than Humans Can Review: A Longitudinal Study of an Enterprise "2×" Mandate. arXiv:2607.01904 [cs.SE]. CMU / Stanford, 2026.
 12. Chen, Z., & Schmidt, R. (2024). Exploring a Behavioral Model of "Positive Friction" in Human-AI Interaction. arXiv:2402.09683 [cs.HC]. HCII 2024, Springer LNCS 14713.
+13. Kadowaki, N. (2026). Human-on-the-Loop: A Theory of Oversight Capacity, Its Failure Modes, and the Non-Delegable Residual in the Age of AI Agents. VURA Working Paper Series, No. 8, ISSN 2761-011X. DOI: 10.5281/zenodo.21971214.
+14. Al-Mutairi, N. F. (2026). Desk Power and Concurrent Human-Speed Workflows: A Dual-Metric Framework for AI Infrastructure Decision-Making. International Journal of Engineering Research and Reviews, 14(2), 10–16. ISSN 2348-697X (Online). DOI: 10.5281/zenodo.20408317.
+15. Lee (2026). Toward an AI Personalization Index: A 157-Day Single-User Case Study. DOI: 10.5281/zenodo.19433655.
 
-*References 8–12 are verified author lists (v2.5). Full-text verification of these five papers: ∅ (see Section 6.4).*
+*References 8–12 are verified author lists (v2.5). References 13–15 verified against Zenodo pages on 2026-12-19 (v2.7). Full-text verification of references 8–12: ∅.*
+
+*Note on [15]: Zenodo lists the creator as "1. Independent Researcher"; the family name "Lee" is inferred from the deposited file names (Lee_2026_AI_Personalization_Index_v3.pdf). Given name: ∅.*
 
 ---
 
@@ -402,7 +456,7 @@ mte_logger_version, session_id, participant_code, tool, level, start, end, t_act
 | turns_recorded | T |
 | turns_unrecorded | T_∅ |
 | coverage | T / (T + T_∅) |
-| tau_E_s | τ_E in seconds |
+| tau_E_s | τ_E in seconds (v0.2: divided by T only; bug noted in Section 5, L11) |
 | tau_E_partial | yes/no |
 | median_turn_s | Median turn including review |
 | method | timer / estimated |
