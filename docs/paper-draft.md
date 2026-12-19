@@ -13,6 +13,7 @@
 - Updated Abstract, Section 2.2, Table 4.1, Table 4.2, Sections 4.3, 4.4, 4.7, Section 5, Section 11.
 - DeepSeek is no longer fully confounded (one VPN session; preliminary within-tool comparison).
 - State taxonomy now illustrated across three independent participants: wait-dominant (P01a), compose-dominant (Pary), review-dominant (Pony).
+- Data Availability aligned with deposited CSV files (S7–S8 + P01/P01a/Pary/Pony); Sessions 1–6 raw CSVs marked as ∅ (not deposited).
 
 ---
 
@@ -98,7 +99,7 @@ Level 0: τ_E, T, T_∅, ∅, coverage. Level 1: t_active, idle rule, coverage. 
 ### 2.3 Data Collection Protocol and Session Boundaries
 
 - Sessions recorded 16 December 2026 (author), 17–18 December 2026 (P01), and 19–20 December 2026 (Pary, Pony); each 1–15 minutes of single-task interaction.
-- CSV export per session stored in data/.
+- CSV export per session stored in data/ (selected sessions; see Section 8).
 - ∅ used whenever a state could not be recorded.
 - rework = 0 recorded only when actively not pressed; otherwise ∅.
 - Idle rule (protocol): long breaks require manual Pause; if a gap > 5 minutes occurs without Pause, the session is flagged or excluded, not silently imputed.
@@ -146,7 +147,7 @@ The pilot reports descriptive statistics only. Network condition and tool identi
 | Pary | Claude | VPN | 2 | 0 | 1.00 | 61.7 | no | 1.44 | 17.9 | 28.9 | 53.3 | 0 / 0 |
 | Pony | DeepSeek | VPN | 4 | 0 | 1.00 | 58.5 | no | 1.46 | 15.4 | 47.2 | 37.4 | 0 / 0 |
 
-*Note.* Sessions 1–8: author. Sessions P01, P01a: independent participant P01 (Charlotte). Pary and Pony: two independent participants from Iran. P01 was recorded at MTE Level 1 (no state tracking; state columns and H are ∅); pause 14.8% was button-testing, not work interruption; T may be inflated (see Section 4.8). P01a was recorded at Level 2; the participant reported missing state transitions under cognitive load (Section 4.8). Pary and Pony were recorded at Level 2 via VPN; pause and other were 0 / 0 per 100% state sums (confirm from CSV). Rounding produces ±0.2% sums (e.g., S2 100.2%, S8 99.9%, Pary 100.1%); rework = 0 across all state sessions. Session 6 shares from raw CSV. Session 6 is partial (coverage = 0.75, T_∅ = 1); its τ_E shown (10.35 s) is the corrected value per t_active / (T + T_∅), replacing the buggy CSV value (13.8 s) — see Section 5, Limitation L11. All sessions N=12. Complete sessions only (n=11, excluding S6): mean τ_E 73.45 s; median 60.4 s. The range 10.35–181.0 s includes Session 6 (partial); the n=11 mean and median exclude it.
+*Note.* Sessions 1–8: author. Sessions P01, P01a: independent participant P01 (Charlotte). Pary and Pony: two independent participants from Iran. P01 was recorded at MTE Level 1 (no state tracking; state columns and H are ∅); pause 14.8% was button-testing, not work interruption; T may be inflated (see Section 4.8). P01a was recorded at Level 2; the participant reported missing state transitions under cognitive load (Section 4.8). Pary and Pony were recorded at Level 2 via VPN; pause and other were 0 / 0 per 100% state sums (confirm from CSV). Rounding produces ±0.2% sums (e.g., S2 100.2%, S8 99.9%, Pary 100.1%); rework = 0 across all state sessions. Session 6 shares from the initial session log; its raw CSV is not deposited in data/ (∅). Session 6 is partial (coverage = 0.75, T_∅ = 1); its τ_E shown (10.35 s) is the corrected value per t_active / (T + T_∅), replacing the buggy CSV value (13.8 s) — see Section 5, Limitation L11. All sessions N=12. Complete sessions only (n=11, excluding S6): mean τ_E 73.45 s; median 60.4 s. The range 10.35–181.0 s includes Session 6 (partial); the n=11 mean and median exclude it.
 
 ### 4.2 Descriptive Statistics
 
@@ -289,6 +290,7 @@ Primary limitations of this pilot:
 12. **H saturation and bias**: State Diversity Index saturates at log₂(6) ≈ 2.58 bits; the effective state count in the pilot is 3, so H clusters in a narrow range (1.05–1.53 bits). Miller-Madow bias in short sessions is ~0.1–0.2 bits. H is a descriptive index of activity diversity, not a measure of cognitive depth, quality, or awareness.
 13. **self_over_logged ∅ for independent participants**: Calibration gap between self-estimated and logged time is not computed for P01/Pary/Pony sessions; author sessions require extraction. Deferred to Future Work (v2.9+).
 14. **Single-session participants (Pary, Pony)**: no within-participant variance available for these two participants.
+15. **Partial raw-data deposit (∅ for S1–S6)**: Only Sessions 7–8 and all independent-participant sessions (P01, P01a, Pary, Pony) are deposited in data/. Sessions 1–6 were early self-study calibration logs; their raw CSVs are not in the public folder, though summary values are reported in Table 4.1.
 
 Extended theoretical and technical limitations (fragmentation inversion, idle implementation gap, friction/engagement separation, timer imprecision, self-report bias, agentic instability, multi-task boundaries) are listed in the companion theory appendix.
 
@@ -371,15 +373,15 @@ These preprints are cited as convergent proposals, not as validated evidence. MT
 
 ## 8. Data Availability
 
-Raw CSV exports are stored in data/:
-- data/session_06_deepseek.csv
+Raw CSV exports currently deposited in data/:
 - data/session_07_gemini.csv
 - data/session_08_gemini_vpn.csv
 - data/session_p01_chatgpt_level1.csv
 - data/session_p01a_chatgpt_level2.csv
 - data/session_pary_claude_vpn.csv
 - data/session_pony_deepseek_vpn.csv
-- and subsequent session files.
+
+Sessions 1–6 are early self-study calibration sessions; their raw CSVs were not deposited in the public data/ folder (∅). Their summary metrics are reported in Table 4.1. All independent-participant sessions (P01, P01a, Pary, Pony) and Sessions 7–8 are publicly deposited.
 
 ∅-marked fields are recorded as-is and never imputed. Prior rows and values are not overwritten; new sessions are appended below existing rows with dated notes.
 
