@@ -7,7 +7,7 @@
 **Critique / Article v1.1:** https://doi.org/10.5281/zenodo.25159860  
 **Paper Draft v2.8:** docs/paper-draft.md  
 **Theory Appendix:** docs/theory-appendix.md  
-**Release v2.8:** paper-v2.8-draft (Zenodo DOI: pending / assigned upon release)  
+**Release v2.8:** paper-v2.8-draft — https://doi.org/10.5281/zenodo.25427903 
 **Repository:** https://github.com/h79709036-del/MTE-Standard
 
 ---
