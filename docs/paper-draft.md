@@ -1,19 +1,20 @@
 # A Four-Participant Pilot of the Machine-Time Equivalent (MTE) Convention
 
-**Status:** Working Draft v2.8 — NOT ready for citation  
+**Status:** Working Draft v2.9 — NOT ready for citation  
 **Author:** Mahmoud Reza Abdi (Independent Researcher)  
 **Date:** December 2026  
 **Repository:** https://github.com/h79709036-del/MTE-Standard  
 **Companion theory appendix:** docs/theory-appendix.md  
-**Locked prior draft:** Release paper-v2.7-draft  
+**Locked prior draft:** Release paper-v2.8-draft — Zenodo DOI: 10.5281/zenodo.25427903  
 **Keywords:** human–AI interaction, time-on-task, measurement convention, ∅ protocol, multi-participant pilot, cognitive cost identifiability, cross-participant consistency, state diversity
 
-**Changes v2.7 → v2.8:**
-- Added two sessions: Pary (Claude/VPN, independent participant from Iran) and Pony (DeepSeek/VPN, independent participant from Iran). Participants 2 → 4 (1 author + 3 independent); tools 4 → 5 (added Claude); sessions 10 → 12.
-- Updated Abstract, Section 2.2, Table 4.1, Table 4.2, Sections 4.3, 4.4, 4.7, Section 5, Section 11.
-- DeepSeek is no longer fully confounded (one VPN session; preliminary within-tool comparison).
-- State taxonomy now illustrated across three independent participants: wait-dominant (P01a), compose-dominant (Pary), review-dominant (Pony).
-- Data Availability aligned with deposited CSV files (S7–S8 + P01/P01a/Pary/Pony); Sessions 1–6 raw CSVs marked as ∅ (not deposited).
+**Changes v2.8 → v2.9:**
+- Related Work expanded with 9 selected references ([18]–[26]) on evaluation shift, oversight, automation bias, cognitive load, and AI metrics:
+  - 6.1: Simkute et al. [18], Qiao et al. [19], Xu et al. [20], Lee et al. [21] — one compact paragraph linking compose/wait/review to production–evaluation shifts.
+  - 6.2: Romeo & Conti [22], Langer et al. [23], Wang et al. [24] — oversight and automation-bias paragraph.
+  - 6.4: Sioumalas-Christodoulou & Tympas [25] — one sentence on global AI metrics omitting human/social cost.
+  - Future Work: Ferrag et al. [26] — agentic oversight.
+- Data, Tables 4.1/4.2, Findings, Limitations, and CSV deposits unchanged.
 
 ---
 
@@ -266,7 +267,7 @@ where the sum runs over the states with p_i > 0 (compose, wait, review, rework, 
 1. **Narrow range.** With rework = 0 and pause = 0 in the pilot, effective state count is 3 per session. Max H for 3 states is log₂(3) ≈ 1.58 bits; the observed range 1.05–1.53 sits close to this ceiling. H will become more informative in real sessions where rework > 0 and pause > 0.
 2. **Saturation.** Max H for the full 6-state set is log₂(6) ≈ 2.58 bits. Very diverse sessions cannot exceed this; H is a bounded quantity.
 3. **Miller-Madow bias.** For short sessions with few transitions, the plug-in entropy estimator is biased downward. The bias is bounded by (|states|−1)/(2n), where n is the number of observed state-transitions. With typical pilot session sizes, this bias is ~0.1–0.2 bits — comparable to the observed spread. H values reported here are raw plug-in estimates, not bias-corrected.
-4. **Session 6 partial.** S6's H (1.05 bits) is computed from the recorded state shares; it is independent of the τ_E correction applied to S6 in v2.7/v2.8.
+4. **Session 6 partial.** S6's H (1.05 bits) is computed from the recorded state shares; it is independent of the τ_E correction applied to S6 in v2.7/v2.8/v2.9.
 
 **Not evaluated.** H is not correlated with task quality q, task progress ΔP, or subjective engagement in the pilot. Whether H is a useful predictor of those outcomes is an open question retained as ∅. The dominance reporting principle in Section 3 (Remark) does not include H; H is a Level 2 descriptor of activity diversity, not part of the outcome vector Y.
 
@@ -288,7 +289,7 @@ Primary limitations of this pilot:
 10. **Cognitive overload causes missed state transitions**: P01a participant report; affects state distribution classification, not coverage (states sum to 100%).
 11. **Logger bug in tau_E_s**: The `tau_E_s` column in CSV exports divides by T only, not (T + T_∅). Only Session 6 is affected in the pilot (T_∅ = 0 for all other sessions). Session 6's correct τ_E is 10.35 s (was 13.8 s in v2.6). Fix planned for Logger v0.3.
 12. **H saturation and bias**: State Diversity Index saturates at log₂(6) ≈ 2.58 bits; the effective state count in the pilot is 3, so H clusters in a narrow range (1.05–1.53 bits). Miller-Madow bias in short sessions is ~0.1–0.2 bits. H is a descriptive index of activity diversity, not a measure of cognitive depth, quality, or awareness.
-13. **self_over_logged ∅ for independent participants**: Calibration gap between self-estimated and logged time is not computed for P01/Pary/Pony sessions; author sessions require extraction. Deferred to Future Work (v2.9+).
+13. **self_over_logged ∅ for independent participants**: Calibration gap between self-estimated and logged time is not computed for P01/Pary/Pony sessions; author sessions require extraction. Deferred to Future Work (v2.10+).
 14. **Single-session participants (Pary, Pony)**: no within-participant variance available for these two participants.
 15. **Partial raw-data deposit (∅ for S1–S6)**: Only Sessions 7–8 and all independent-participant sessions (P01, P01a, Pary, Pony) are deposited in data/. Sessions 1–6 were early self-study calibration logs; their raw CSVs are not in the public folder, though summary values are reported in Table 4.1.
 
@@ -302,6 +303,8 @@ Extended theoretical and technical limitations (fragmentation inversion, idle im
 
 Existing work establishes that AI assistance reallocates work time without reliably reducing it. Mozannar et al. (CHI 2024) introduced the CUPS taxonomy and reported verification as a substantial share of programmer time in AI-assisted coding. METR (2025) ran a randomized controlled trial with 16 experienced open-source developers and 246 tasks, finding a 19% slowdown despite a perceived 20% speedup. Two further studies extend this picture. arXiv:2605.23177 (N=1237) reports no difference in actual completion time between independent and AI-assisted tasks, while participants predict AI to be substantially faster; effort and time dissociate, and the speedup is largely subjective. arXiv:2607.01904 (802 developers, 196,212 pull requests) reports that AI roughly doubled PR throughput, but reviewer load per PR also doubled and automated review overtook human review — the adoption cost fell on review, not on generation.
 
+CHI 2025 work sharpens the evaluation shift. Simkute et al. [18] document productivity losses as users move from production to evaluation; Qiao et al. [19] identify a "gulf of impatience" (underuse at moderate wait) and a "gulf of overreliance" (overuse when one factor is excellent but another is poor); Xu et al. [20] distinguish productive from reflective integration; and Lee et al. [21] show that GenAI reduces perceived effort while shifting users from task execution to AI oversight. MTE operationalizes these shifts at session level: compose and wait capture production and latency tolerance, while review captures evaluation and oversight.
+
 Recent Zenodo work extends this line. Kadowaki (2026) [13] formalizes oversight as a consumable resource bounded by "interaction time" and "context re-acquisition cost", arguing that when arrival rates exceed capacity oversight becomes insolvent. This is direct support for the need for a standardized interaction-time convention such as MTE's τ_E. The mapping between Kadowaki's "context re-acquisition cost" and MTE's proposed "continuity overhead" concept (Section 10) is suggestive, not established; the exact mapping is ∅. Lee (2026) [15] presents a 157-day single-user (N=1) longitudinal case study on personalization, reporting "context re-explanations" of 5–7 per new session vs 0–1 for established sessions and "correction requests" of 20–25 vs 2–5. This provides a methodological precedent for N=1 longitudinal pilots in this space — not a validation of N=1 methodology in general. Lee's "context re-explanations" quantify the continuity overhead proposed in Section 10; the construct (personalization index) is not directly comparable to τ_E.
 
 MTE complements these studies with a lightweight session-level disclosure convention rather than an instrumented lab setting, and its state decomposition (compose / wait / review / rework) makes the redistribution visible: the same throughput gain cited in arXiv:2607.01904 corresponds, in the pilot, to a review-share of 13–51% across sessions and a dominant-compose/dominant-wait split across sessions with comparable aggregate τ_E (Section 4.5).
@@ -311,6 +314,8 @@ Independent participant P01's UX observations (Section 4.8) — missed state tra
 ### 6.2 Human–AI Interaction Metrics
 
 Recent metrics separate quality from cost. arXiv:2609.21117 defines P_z = z(Q) − z(C), where Q is rubric-scored quality and C is interaction cost, and shows that sessions with identical quality can require very different cost: outcome ratings alone cannot distinguish productive from costly collaboration. arXiv:2611.12019 measures objective cognitive workload with a dual-task probe (tDRT reaction times) and finds that AI assistance increased workload by 11.2% while self-reported workload remained unchanged; verification of AI output was a major hidden cost. arXiv:2402.09683 argues that friction in human–AI interaction can be productive or wasteful and that the two must be distinguished.
+
+Work on oversight and automation bias motivates measuring review effort directly. Romeo and Conti [22] review evidence that cognitive overload inhibits verification and increases automation bias, and that user engagement is a more impactful intervention than XAI alone; Langer et al. [23] formalize effective human oversight as reliable error detection (AI Act Article 14), not mere presence; Wang et al. [24] frame human metacognition as the bounded counterpart to AI's bounded context. MTE's review state provides a session-level, continuous-time measure of the verification and oversight effort these frameworks treat qualitatively.
 
 Al-Mutairi (2026) [14] proposes "Desk Power" (DP) and "Concurrent Human-Speed Workflows" (CHW) as a dual-metric framework for AI infrastructure decisions, using a human baseline of T_h = 0.15 tok/s and a quality correction factor Q. The direction of this work is aligned with MTE's move toward human-equivalent metrics (MTE Levels 3–4). Two caveats apply:
 
@@ -336,7 +341,7 @@ A one-page profile, MTE on MLflow Profile v0.2, was submitted to MLflow (see the
 
 ### 6.4 Positioning
 
-The works above establish the problem: outcome and throughput metrics do not measure human cost (arXiv:2609.21117, arXiv:2607.01904); subjective effort dissociates from measured time (arXiv:2605.23177, arXiv:2611.12019); verification is a hidden cost (arXiv:2611.12019, arXiv:2607.01904); friction can be productive or wasteful (arXiv:2402.09683); oversight is capacity-bounded (Kadowaki [13]); personalization maintenance consumes measurable continuity overhead (Lee [15]). What they do not provide is a standard — a fixed set of fields, a ∅-rule, and a state taxonomy that different tools can log identically.
+The works above establish the problem: outcome and throughput metrics do not measure human cost (arXiv:2609.21117, arXiv:2607.01904); subjective effort dissociates from measured time (arXiv:2605.23177, arXiv:2611.12019); verification is a hidden cost (arXiv:2611.12019, arXiv:2607.01904); friction can be productive or wasteful (arXiv:2402.09683); oversight is capacity-bounded (Kadowaki [13]); personalization maintenance consumes measurable continuity overhead (Lee [15]). Global AI indices likewise focus on technical and economic dimensions and underrepresent human and social cost (Sioumalas-Christodoulou & Tympas [25]). What they do not provide is a standard — a fixed set of fields, a ∅-rule, and a state taxonomy that different tools can log identically.
 
 MTE is proposed as that standard. It is not a new theory of human–AI collaboration; it is a proposed convention for measuring the human side of it. Its theorems make the limits explicit:
 
@@ -347,7 +352,7 @@ MTE is proposed as that standard. It is not a new theory of human–AI collabora
 
 **Open question retained as ∅:** arXiv:2609.21117, arXiv:2605.23177, arXiv:2607.01904 report group-level effects (N=1237, N=802, etc.), whereas MTE is currently a four-participant pilot (N=4). Whether session-level τ_E distributions reproduce those group-level effects is not yet established.
 
-**Verification note (v2.8).** Analyses in 6.1–6.4 use paper abstracts/summaries; full-text verification of the five cited arXiv papers: ∅. Author names in References 8–12 are verified (v2.5). References 13–15 were verified against Zenodo pages by the author (2026-12-19). References 16–17 are TechRxiv preprints (not peer-reviewed) and are cited as convergent proposals only. Theorem cross-reference (Section 6.4 → theory appendix) remains to be verified: ∅.
+**Verification note (v2.9).** Analyses in 6.1–6.4 use paper abstracts/summaries; full-text verification of the cited arXiv papers: ∅. Author names in References 8–12 are verified (v2.5). References 13–15 were verified against Zenodo pages by the author (2026-12-19). References 16–17 are TechRxiv preprints (not peer-reviewed). References 18–26 are metadata-verified (2026-12-20); full-text verification: ∅. Theorem cross-reference (Section 6.4 → theory appendix) remains to be verified: ∅.
 
 ### 6.5 Convergent Preprint Proposals (Non-Peer-Reviewed)
 
@@ -399,9 +404,10 @@ AI tools (Qwen, DeepSeek, Claude, Gemini) were used for code drafting, translati
 - **Level 2:** state separation into τ_friction (rework/wait) and τ_engagement (compose/review); supplies A_t (Corollary 1 necessary part).
 - **Level 3:** quality factor q (self-report 1–5), τ_E,adjusted = τ_E / q; supplies q.
 - **Level 4 (theory appendix):** operationalize M* and Ω* with proxies; address agentic instability; introduce industry-facing "review tax" (human review minutes per 1,000 AI actions).
+- **Agentic oversight:** as LLM reasoning moves to autonomous agents, human-in-the-loop oversight remains essential (Ferrag et al. [26]); MTE should provide a session-level oversight-effort metric for agentic workflows.
 - **Continuity Overhead (proposed new state or Level 4 metric):** inspired by Lee [15] ("context re-explanations", "correction requests") and by participant P01's UX feedback. Candidate states: "coordinate" (preparing context for a new session) or "transfer" (moving context between sessions). Kadowaki's "context re-acquisition cost" [13] is a related concept. The exact formalization is ∅.
 - **State Diversity Index (H) for larger datasets:** the pilot's narrow effective state count (3 states) limits H's range (1.05–1.53 bits). H should be recomputed on real sessions where rework > 0 and pause > 0. Whether H correlates with q or ΔP is ∅.
-- **Calibration Gap (self_over_logged):** the ratio ŝ/s between self-estimated and logged time. Independent participants (P01, Pary, Pony) have ∅ for self_over_logged; author sessions require extraction. Related to METR (2025) and arXiv:2605.23177 (speedup illusion). Deferred to v2.9+.
+- **Calibration Gap (self_over_logged):** the ratio ŝ/s between self-estimated and logged time. Independent participants (P01, Pary, Pony) have ∅ for self_over_logged; author sessions require extraction. Related to METR (2025) and arXiv:2605.23177 (speedup illusion). Deferred to v2.10+.
 - **Logger v0.3:** fix the tau_E_s column to divide by (T + T_∅) not T. Add visual feedback for Level 1. Define "Answer arrived" precisely (first token vs. end of streaming). Add reminder/fallback for missed state transitions. Add fields suggested by Charlotte: thread (new/existing), task type, completion (Q_comp).
 - **Prospective causal design:** pre-register covariates Z, crossover design (each tool under VPN and direct), Manski/Rosenbaum sensitivity bounds; no causal claim from N=12.
 - **Multi-participant validation:** N=12 sessions from 4 participants (3 independent) now met (v2.8); next target ≥ 20 sessions from ≥ 6 participants, cross-geography, ≥ 2 raters for inter-rater agreement where possible.
@@ -450,8 +456,17 @@ This work received no external funding.
 15. Lee (2026). Toward an AI Personalization Index: A 157-Day Single-User Case Study. DOI: 10.5281/zenodo.19433655.
 16. He, C., Zhou, X., Wang, D., Xu, H., Liu, W., & Miao, C. (2026). Human-AI productivity claims should be reported as time-to-acceptance under explicit acceptance tests. TechRxiv. DOI: 10.36227/techrxiv.177040595.50580086.
 17. Salama, M. (2026). The Collaboration Protocol: Silent Intent Inference as an Accountability Challenge in Human-LLM Interaction. TechRxiv. DOI: 10.36227/techrxiv.177006153.39365379.
+18. Simkute, A., Tankelevitch, L., Kewenig, V., Scott, A. E., Sellen, A., & Rintel, S. (2025). Ironies of Generative AI: Understanding and Mitigating Productivity Loss in Human-AI Interaction. International Journal of Human–Computer Interaction. DOI: ∅ (metadata verified; full text ∅).
+19. Qiao, H., Vermeulen, J., Fitzmaurice, G., & Matejka, J. (2025). To Use or Not to Use: Impatience and Overreliance When Using Generative AI Productivity Support Tools. CHI 2025. DOI: 10.1145/3706598.3714103.
+20. Xu, X. T., Konnova, A., Gao, B., Peng, C., Vo, D., & Dow, S. P. (2025). Productive vs. Reflective: How Different Ways of Integrating AI into Design Workflows Affect Cognition and Motivation. CHI 2025. DOI: 10.1145/3706598.3713649.
+21. Lee, H.-P., Sarkar, A., Tankelevitch, L., Drosos, I., Rintel, S., Banks, R., & Wilson, N. (2025). The Impact of Generative AI on Critical Thinking. CHI 2025. DOI: 10.1145/3706598.3713778.
+22. Romeo, G., & Conti, D. (2025). Exploring automation bias in human-AI collaboration: a review and implications for explainable AI. AI & Society, 41, 259–278. DOI: 10.1007/s00146-025-02422-7.
+23. Langer, M., Baum, K., & Schlicker, N. (2024). Effective Human Oversight of AI-Based Systems: A Signal Detection Perspective on the Detection of Inaccurate and Unfair Outputs. Minds and Machines. DOI: 10.1007/s11023-024-10671-9.
+24. Wang, P., Liu, H., Zou, L., & Paas, F. (2026). Overloaded minds and machines: a cognitive load framework for human-AI symbiosis. Artificial Intelligence Review, 59, 109. DOI: 10.1007/s10462-026-11510-z.
+25. Sioumalas-Christodoulou, K., & Tympas, A. (2025). AI metrics and policymaking: assumptions and challenges in the shaping of AI. AI & Society, 40, 4655–4670. DOI: 10.1007/s00146-025-02181-5.
+26. Ferrag, M. A., et al. (2026). From LLM Reasoning to Autonomous AI Agents. IEEE Access. DOI: 10.1109/ACCESS.2026.3560907.
 
-*References 8–12 are verified author lists (v2.5). References 13–15 verified against Zenodo pages on 2026-12-19 (v2.7). References 16–17 are TechRxiv preprints (not peer-reviewed). Full-text verification of references 8–12: ∅.*
+*References 8–12 are verified author lists (v2.5). References 13–15 verified against Zenodo pages on 2026-12-19 (v2.7). References 16–17 are TechRxiv preprints (not peer-reviewed). References 18–26 are metadata-verified (2026-12-20); full-text verification: ∅.*
 
 *Note on [15]: Zenodo lists the creator as "1. Independent Researcher"; the family name "Lee" is inferred from the deposited file names (Lee_2026_AI_Personalization_Index_v3.pdf). Given name: ∅.*
 
