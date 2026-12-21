@@ -1,0 +1,10 @@
+mte_logger_version,session_id,participant_code,tool,level,start,end,t_active_s,turns_recorded,turns_unrecorded,coverage,tau_E_s,tau_E_partial,median_turn_s,self_estimate_s,self_over_logged,idle_rule,method,compose_s,wait_s,review_s,rework_s,other_s,pause_s,rework_share_interpretive
+0.2,894aee,Liuna,Gemini,1,2026-12-20T22:59:11+03:30,2026-12-20T23:02:52+03:30,220.6,2,0,1,110.3,no,220.6,∅,∅,manual pause only,timer,∅,∅,∅,∅,∅,0,∅
+
+session_id,seq,timestamp,event,state_after
+894aee,1,2026-12-20T22:59:11+03:30,start,active
+894aee,2,2026-12-20T23:01:50+03:30,sent,active
+894aee,3,2026-12-20T23:02:06+03:30,sent,active
+894aee,4,2026-12-20T23:02:11+03:30,arrived,active
+894aee,5,2026-12-20T23:02:21+03:30,arrived,active
+894aee,6,2026-12-20T23:02:52+03:30,end,ended
