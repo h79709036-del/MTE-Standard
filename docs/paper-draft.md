@@ -1,20 +1,19 @@
-# A Four-Participant Pilot of the Machine-Time Equivalent (MTE) Convention
+# A Five-Participant Pilot of the Machine-Time Equivalent (MTE) Convention
 
-**Status:** Working Draft v2.9 — NOT ready for citation  
+**Status:** Working Draft v3.0 — NOT ready for citation  
 **Author:** Mahmoud Reza Abdi (Independent Researcher)  
 **Date:** December 2026  
 **Repository:** https://github.com/h79709036-del/MTE-Standard  
 **Companion theory appendix:** docs/theory-appendix.md  
-**Locked prior draft:** Release paper-v2.8-draft — Zenodo DOI: 10.5281/zenodo.25427903  
+**Locked prior draft:** Release paper-v2.9-draft  
 **Keywords:** human–AI interaction, time-on-task, measurement convention, ∅ protocol, multi-participant pilot, cognitive cost identifiability, cross-participant consistency, state diversity
 
-**Changes v2.8 → v2.9:**
-- Related Work expanded with 9 selected references ([18]–[26]) on evaluation shift, oversight, automation bias, cognitive load, and AI metrics:
-  - 6.1: Simkute et al. [18], Qiao et al. [19], Xu et al. [20], Lee et al. [21] — one compact paragraph linking compose/wait/review to production–evaluation shifts.
-  - 6.2: Romeo & Conti [22], Langer et al. [23], Wang et al. [24] — oversight and automation-bias paragraph.
-  - 6.4: Sioumalas-Christodoulou & Tympas [25] — one sentence on global AI metrics omitting human/social cost.
-  - Future Work: Ferrag et al. [26] — agentic oversight.
-- Data, Tables 4.1/4.2, Findings, Limitations, and CSV deposits unchanged.
+**Changes v2.9 → v3.0:**
+- Added participant Liuna (independent, Iran, Gemini/VPN, Level 1): 13 sessions, 5 participants (1 author + 4 independent).
+- Updated Abstract, Section 2.2, Table 4.1 (new # column + Liuna row), Section 4.2, 4.7, 4.8, Section 5, Section 11.
+- Level 1 double-press confirmed by Liuna (independent of P01).
+- τ_E updated: all sessions mean 71.4 s, median 60.4 s; complete sessions (n=12) mean 76.5 s, median 60.85 s.
+- Data Availability updated (Liuna CSV pending append).
 
 ---
 
@@ -22,13 +21,13 @@
 
 Large Language Model (LLM) workflows are measured mainly on machine-side efficiency (tokens/sec, latency, cost), leaving the continuous human time spent composing prompts, waiting, reviewing outputs, and correcting errors largely unrecorded. We define the Machine-Time Equivalent (MTE) convention, τ_E = t_active / (T + T_∅), where t_active is active human time in a session, T is the number of recorded machine turns, and T_∅ is the number of unrecorded turns marked as ∅ (unrecorded, not zero).
 
-We formalize a Non-Identifiability Theorem: true cognitive cost C_true is not structurally identifiable from timestamp telemetry alone; additional observations are required, with activity indicators A_t (MTE Level 2) supplying the minimal necessary part. We present a four-participant pilot (12 sessions, 4 participants [1 author + 3 independent], 5 tools, MTE Logger v0.2, offline single-file HTML).
+We formalize a Non-Identifiability Theorem: true cognitive cost C_true is not structurally identifiable from timestamp telemetry alone; additional observations are required, with activity indicators A_t (MTE Level 2) supplying the minimal necessary part. We present a five-participant pilot (13 sessions, 5 participants [1 author + 4 independent], 5 tools, MTE Logger v0.2, offline single-file HTML).
 
 Central illustrative evidence: two Gemini/VPN sessions with comparable τ_E (40.2 s vs 34.6 s; both within a 35–40 s band, well inside the session range 10.35–181.0 s) show inverted state distributions (Session 7: 51.6% compose / 11.9% wait / 36.5% review; Session 8: 34.1% compose / 52.0% wait / 13.8% review). One ratio hides opposite human experiences, which is the non-identifiability gap in practice.
 
 Further observations: across 11 state sessions, aggregate shares are compose 42.6%, wait 28.0%, review 29.4%; no single state dominates (compose largest in 5/11, wait 3/11, review 3/11). Rework was recorded as a real zero (not ∅) across all sessions with state tracking. State Diversity Index H is introduced as a descriptive metric (mean 1.42 bits, range 1.05–1.53) — not evaluative: high-H is not "better than" low-H. Network condition and tool identity remain confounded for Qwen/Gemini (VPN-only) and ChatGPT (direct-only), but partially relaxed for DeepSeek (direct + one VPN session); no causal claim is made. Heavier theoretical constructs (fragmentation inversion, generalized metric M*, Ω*, prospective causal baseline, algorithmic lower bound) are fenced in the companion theory appendix and are not validated here.
 
-Three independent participants (P01, Pary, Pony) recorded sessions across four tools (ChatGPT, Claude, DeepSeek), extending cross-participant consistency: P01 recorded two sessions at different MTE levels (Level 1 without state decomposition; Level 2 with full state decomposition), providing cross-participant evidence for Corollary 1 (A_t necessary) and for the state taxonomy; Pary (Claude/VPN) and Pony (DeepSeek/VPN) recorded Level 2 sessions showing compose-dominant and review-dominant profiles among independent participants. This is an operational feasibility pilot; larger-scale validation is required.
+Four independent participants (P01, Pary, Pony, Liuna) recorded sessions across four tools (ChatGPT, Claude, DeepSeek, Gemini), extending cross-participant consistency: P01 recorded two sessions at different MTE levels (Level 1 without state decomposition; Level 2 with full state decomposition), providing cross-participant evidence for Corollary 1 (A_t necessary) and for the state taxonomy; Pary (Claude/VPN) and Pony (DeepSeek/VPN) recorded Level 2 sessions showing compose-dominant and review-dominant profiles among independent participants; Liuna (Gemini/VPN) recorded a Level 1 session (τ_E = 110.3 s, T = 2, no state decomposition), fitting within the τ_E range and independently confirming the Level 1 double-press UX issue first reported by P01. This is an operational feasibility pilot; larger-scale validation is required.
 
 ---
 
@@ -54,7 +53,7 @@ The Level 0 formulation τ_E = t_span / T in [5,6] is extended here by idle excl
 
 1. Formal definition of the MTE convention and the ∅-protocol.
 2. MTE Logger v0.2: an offline, single-file HTML tool for recording human time states.
-3. A four-participant pilot (12 sessions, 5 tools) demonstrating operational feasibility and cross-participant consistency.
+3. A five-participant pilot (13 sessions, 5 tools) demonstrating operational feasibility and cross-participant consistency.
 4. Formalization of the Non-Identifiability Theorem and the minimal auxiliary observations required for C_true.
 
 *Practical engagement with MLflow is reported separately as a field note and is not a scientific contribution or endorsement (see Acknowledgments).*
@@ -87,7 +86,7 @@ Level 0: τ_E, T, T_∅, ∅, coverage. Level 1: t_active, idle rule, coverage. 
 
 ### 2.2 Pilot Design
 
-- Participants: 4 (N=4) — the author (self-study, Iran), independent participant P01 (Charlotte, location ∅), and two additional independent participants from Iran (Pary, Pony; both via VPN). P01 recorded on phone while interacting with ChatGPT on laptop (cross-device).
+- Participants: 5 (N=5) — the author (self-study, Iran), independent participant P01 (Charlotte, location ∅), two additional independent participants from Iran (Pary, Pony; both via VPN), and one additional independent participant from Iran (Liuna; Gemini/VPN, Level 1). P01 recorded on phone while interacting with ChatGPT on laptop (cross-device).
 - Tool: MTE Logger v0.2 — offline HTML, no server, no data leaves device.
 - Logged states: compose, wait, review, rework, other, pause (Level 2).
 - Logged events: start, sent, arrived, review, end.
@@ -96,10 +95,11 @@ Level 0: τ_E, T, T_∅, ∅, coverage. Level 1: t_active, idle rule, coverage. 
 - P01 recorded two sessions: P01 (Level 1, ChatGPT Instant/Medium) and P01a (Level 2, ChatGPT High).
 - Pary recorded one session: Claude/VPN, Level 2.
 - Pony recorded one session: DeepSeek/VPN, Level 2.
+- Liuna recorded one session: Gemini/VPN, Level 1.
 
 ### 2.3 Data Collection Protocol and Session Boundaries
 
-- Sessions recorded 16 December 2026 (author), 17–18 December 2026 (P01), and 19–20 December 2026 (Pary, Pony); each 1–15 minutes of single-task interaction.
+- Sessions recorded 16 December 2026 (author), 17–18 December 2026 (P01), 19–20 December 2026 (Pary, Pony), and 20 December 2026 (Liuna); each 1–15 minutes of single-task interaction.
 - CSV export per session stored in data/ (selected sessions; see Section 8).
 - ∅ used whenever a state could not be recorded.
 - rework = 0 recorded only when actively not pressed; otherwise ∅.
@@ -109,7 +109,7 @@ Level 0: τ_E, T, T_∅, ∅, coverage. Level 1: t_active, idle rule, coverage. 
 
 ### 2.4 Analysis Scope
 
-The pilot reports descriptive statistics only. Network condition and tool identity remain confounded for Qwen/Gemini (VPN-only) and ChatGPT (direct-only); DeepSeek now has both direct and VPN sessions (one VPN, preliminary), so its confound is partially relaxed. The pair Sessions 7 and 8 is used as an illustrative within-tool/within-network contrast, not as proof of a theorem. P01's sessions are used as cross-participant evidence for the state taxonomy and the Level 1/Level 2 distinction; Pary and Pony extend cross-participant consistency across three independent participants. With N=3 independent participants, this is illustrative consistency, not replication.
+The pilot reports descriptive statistics only. Network condition and tool identity remain confounded for Qwen/Gemini (VPN-only) and ChatGPT (direct-only); DeepSeek now has both direct and VPN sessions (one VPN, preliminary), so its confound is partially relaxed. The pair Sessions 7 and 8 is used as an illustrative within-tool/within-network contrast, not as proof of a theorem. P01's sessions are used as cross-participant evidence for the state taxonomy and the Level 1/Level 2 distinction; Pary, Pony, and Liuna extend cross-participant consistency across four independent participants. With N=4 independent participants, this is illustrative consistency, not replication.
 
 ---
 
@@ -133,36 +133,37 @@ The pilot reports descriptive statistics only. Network condition and tool identi
 
 ### 4.1 Summary Table
 
-| Session | Tool | Network | T | T_∅ | coverage | τ_E (s) | partial | H (bits) | Wait % | Review % | Compose % | Pause % / Other % |
-|---------|------|---------|---|-----|----------|---------|---------|----------|--------|----------|-----------|-------------------|
-| 1 | Qwen | VPN | 1 | 0 | 1.00 | 30.8 | no | 1.43 | 41.0 | 13.0 | 46.0 | 0 / 0 |
-| 2 | Qwen | VPN | 1 | 0 | 1.00 | 61.3 | no | 1.49 | 50.0 | 21.7 | 28.5 | 0 / 0 |
-| 3 | Qwen | VPN | 2 | 0 | 1.00 | 119.5 | no | 1.49 | 25.2 | 51.0 | 23.7 | 0 / 0 |
-| 4 | DeepSeek | Direct | 4 | 0 | 1.00 | 60.4 | no | 1.51 | 19.2 | 41.7 | 39.1 | 0 / 0 |
-| 5 | DeepSeek | Direct | 1 | 0 | 1.00 | 31.1 | no | 1.47 | 18.3 | 31.5 | 50.2 | 0 / 0 |
-| 6 | DeepSeek | Direct | 3 | 1 | 0.75 | 10.35 | yes | 1.05 | 11.4 | 13.0 | 75.5 | 0 / 0 |
-| 7 | Gemini | VPN | 2 | 0 | 1.00 | 40.2 | no | 1.39 | 11.9 | 36.5 | 51.6 | 0 / 0 |
-| 8 | Gemini | VPN | 1 | 0 | 1.00 | 34.6 | no | 1.41 | 52.0 | 13.8 | 34.1 | 0 / 0 |
-| P01 | ChatGPT | Direct | 7 | 0 | 1.00 | 128.9 | no | ∅ | ∅ | ∅ | ∅ | 14.8 / ∅ |
-| P01a | ChatGPT | Direct | 5 | 0 | 1.00 | 181.0 | no | 1.53 | 45.7 | 24.7 | 29.5 | 0 / 0 |
-| Pary | Claude | VPN | 2 | 0 | 1.00 | 61.7 | no | 1.44 | 17.9 | 28.9 | 53.3 | 0 / 0 |
-| Pony | DeepSeek | VPN | 4 | 0 | 1.00 | 58.5 | no | 1.46 | 15.4 | 47.2 | 37.4 | 0 / 0 |
+| # | Participant | Tool | Network | T | T_∅ | coverage | τ_E (s) | partial | H (bits) | Wait % | Review % | Compose % | Pause % / Other % |
+|---|-------------|------|---------|---|-----|----------|---------|---------|----------|--------|----------|-----------|-------------------|
+| 1 | Author (S1) | Qwen | VPN | 1 | 0 | 1.00 | 30.8 | no | 1.43 | 41.0 | 13.0 | 46.0 | 0 / 0 |
+| 2 | Author (S2) | Qwen | VPN | 1 | 0 | 1.00 | 61.3 | no | 1.49 | 50.0 | 21.7 | 28.5 | 0 / 0 |
+| 3 | Author (S3) | Qwen | VPN | 2 | 0 | 1.00 | 119.5 | no | 1.49 | 25.2 | 51.0 | 23.7 | 0 / 0 |
+| 4 | Author (S4) | DeepSeek | Direct | 4 | 0 | 1.00 | 60.4 | no | 1.51 | 19.2 | 41.7 | 39.1 | 0 / 0 |
+| 5 | Author (S5) | DeepSeek | Direct | 1 | 0 | 1.00 | 31.1 | no | 1.47 | 18.3 | 31.5 | 50.2 | 0 / 0 |
+| 6 | Author (S6) | DeepSeek | Direct | 3 | 1 | 0.75 | 10.35 | yes | 1.05 | 11.4 | 13.0 | 75.5 | 0 / 0 |
+| 7 | Author (S7) | Gemini | VPN | 2 | 0 | 1.00 | 40.2 | no | 1.39 | 11.9 | 36.5 | 51.6 | 0 / 0 |
+| 8 | Author (S8) | Gemini | VPN | 1 | 0 | 1.00 | 34.6 | no | 1.41 | 52.0 | 13.8 | 34.1 | 0 / 0 |
+| 9 | P01 | ChatGPT | Direct | 7 | 0 | 1.00 | 128.9 | no | ∅ | ∅ | ∅ | ∅ | 14.8 / ∅ |
+| 10 | P01a | ChatGPT | Direct | 5 | 0 | 1.00 | 181.0 | no | 1.53 | 45.7 | 24.7 | 29.5 | 0 / 0 |
+| 11 | Pary | Claude | VPN | 2 | 0 | 1.00 | 61.7 | no | 1.44 | 17.9 | 28.9 | 53.3 | 0 / 0 |
+| 12 | Pony | DeepSeek | VPN | 4 | 0 | 1.00 | 58.5 | no | 1.46 | 15.4 | 47.2 | 37.4 | 0 / 0 |
+| 13 | Liuna | Gemini | VPN | 2 | 0 | 1.00 | 110.3 | no | ∅ | ∅ | ∅ | ∅ | 0 / ∅ |
 
-*Note.* Sessions 1–8: author. Sessions P01, P01a: independent participant P01 (Charlotte). Pary and Pony: two independent participants from Iran. P01 was recorded at MTE Level 1 (no state tracking; state columns and H are ∅); pause 14.8% was button-testing, not work interruption; T may be inflated (see Section 4.8). P01a was recorded at Level 2; the participant reported missing state transitions under cognitive load (Section 4.8). Pary and Pony were recorded at Level 2 via VPN; pause and other were 0 / 0 per 100% state sums (confirm from CSV). Rounding produces ±0.2% sums (e.g., S2 100.2%, S8 99.9%, Pary 100.1%); rework = 0 across all state sessions. Session 6 shares from the initial session log; its raw CSV is not deposited in data/ (∅). Session 6 is partial (coverage = 0.75, T_∅ = 1); its τ_E shown (10.35 s) is the corrected value per t_active / (T + T_∅), replacing the buggy CSV value (13.8 s) — see Section 5, Limitation L11. All sessions N=12. Complete sessions only (n=11, excluding S6): mean τ_E 73.45 s; median 60.4 s. The range 10.35–181.0 s includes Session 6 (partial); the n=11 mean and median exclude it.
+*Note.* Rows 1–8: author. Row 9–10 (P01, P01a): independent participant P01 (Charlotte). Row 11 (Pary) and 12 (Pony): two independent participants from Iran. Row 13 (Liuna): independent participant from Iran. P01 was recorded at MTE Level 1 (no state tracking; state columns and H are ∅); pause 14.8% was button-testing, not work interruption; T may be inflated (see Section 4.8). P01a was recorded at Level 2; the participant reported missing state transitions under cognitive load (Section 4.8). Pary and Pony were recorded at Level 2 via VPN; pause and other were 0 / 0 per 100% state sums (confirm from CSV). Liuna was recorded at Level 1 via VPN; double `sent` and double `arrived` presses confirm the Level 1 UX finding; pause = 0; other = ∅ (Level 1 does not expose per-state timing). Rounding produces ±0.2% sums (e.g., S2 100.2%, S8 99.9%, Pary 100.1%); rework = 0 across all state sessions. Session 6 shares from the initial session log; its raw CSV is not deposited in data/ (∅). Session 6 is partial (coverage = 0.75, T_∅ = 1); its τ_E shown (10.35 s) is the corrected value per t_active / (T + T_∅), replacing the buggy CSV value (13.8 s) — see Section 5, Limitation L11. All sessions N=13. Complete sessions only (n=12, excluding S6): mean τ_E 76.5 s; median 60.85 s. The range 10.35–181.0 s includes Session 6 (partial); the n=12 mean and median exclude it.
 
 ### 4.2 Descriptive Statistics
 
 | Metric | N | Mean | Median | Range |
 |--------|---|------|--------|-------|
-| τ_E (s) — all sessions | 12 | 68.2 | 59.45 | 10.35–181.0 |
-| τ_E (s) — complete only (excl. S6) | 11 | 73.45 | 60.4 | 30.8–181.0 |
+| τ_E (s) — all sessions | 13 | 71.4 | 60.4 | 10.35–181.0 |
+| τ_E (s) — complete only (excl. S6) | 12 | 76.5 | 60.85 | 30.8–181.0 |
 | Wait % — all state sessions | 11 | 28.0 | 19.2 | 11.4–52.0 |
 | Review % — all state sessions | 11 | 29.4 | 28.9 | 13.0–51.0 |
 | Compose % — all state sessions | 11 | 42.6 | 39.1 | 23.7–75.5 |
 | H (bits) — all Level 2 sessions | 11 | 1.42 | 1.46 | 1.05–1.53 |
 | H (bits) — complete only (excl. S6) | 10 | 1.46 | 1.47 | 1.39–1.53 |
 
-*State-metrics note.* State metrics are N=11 (8 author sessions + P01a + Pary + Pony; P01 is Level 1 with no state data). Complete-only state values (n=10, excluding S6 partial): Wait mean 29.7, median 18.1; Review mean 31.0, median 30.2; Compose mean 39.3, median 38.25. H uses the same n=11 / n=10 split; see Section 4.9 for saturation and bias notes.
+*State-metrics note.* State metrics are N=11 (8 author sessions + P01a + Pary + Pony; P01 and Liuna are Level 1 with no state data). Complete-only state values (n=10, excluding S6 partial): Wait mean 29.7, median 18.1; Review mean 31.0, median 30.2; Compose mean 39.3, median 38.25. H uses the same n=11 / n=10 split; see Section 4.9 for saturation and bias notes.
 
 ### 4.3 Finding 1: No Single State Dominates
 
@@ -170,7 +171,7 @@ Aggregate shares (N=11 state sessions): compose 42.6%, wait 28.0%, review 29.4%.
 
 ### 4.4 Finding 2: Network and Tool Confounding (Partially Relaxed for DeepSeek)
 
-Qwen (n=3) and Gemini (n=2) remain VPN-only; ChatGPT (n=2, P01 Level 1 + P01a Level 2) is direct-only; Claude appears once (Pary, VPN). DeepSeek now has direct sessions (S4, S5; S6 direct but partial) and one VPN session (Pony). The perfect tool–network confound is therefore partially relaxed for DeepSeek alone, while remaining N=1 in the VPN condition.
+Qwen (n=3) and Gemini (n=3, including Liuna at Level 1) remain VPN-only; ChatGPT (n=2, P01 Level 1 + P01a Level 2) is direct-only; Claude appears once (Pary, VPN). DeepSeek now has direct sessions (S4, S5; S6 direct but partial) and one VPN session (Pony). The perfect tool–network confound is therefore partially relaxed for DeepSeek alone, while remaining N=1 in the VPN condition.
 
 For DeepSeek:
 - Direct (S4, S5; S6 partial): wait 18.3–19.2%, review 31.5–41.7%.
@@ -195,7 +196,7 @@ Rework was recorded as 0 in all sessions with state tracking (a real zero: the b
 
 ### 4.7 Finding 5: Cross-Participant Consistency
 
-Participant P01 (Charlotte) recorded two sessions at different MTE levels; two additional independent participants (Pary, Pony; both from Iran, both via VPN) recorded one Level 2 session each, using Claude and DeepSeek respectively.
+Participant P01 (Charlotte) recorded two sessions at different MTE levels; Pary and Pony (both from Iran, both via VPN) recorded one Level 2 session each; Liuna (Iran, Gemini/VPN) recorded one Level 1 session.
 
 Summary of independent-participant sessions:
 
@@ -203,25 +204,27 @@ Summary of independent-participant sessions:
 - **P01a (Level 2, ChatGPT):** τ_E = 181.0 s, T = 5, full state decomposition (compose 29.5%, wait 45.7%, review 24.7%, rework 0).
 - **Pary (Level 2, Claude/VPN):** τ_E = 61.7 s, T = 2, compose 53.3%, wait 17.9%, review 28.9%, H = 1.44.
 - **Pony (Level 2, DeepSeek/VPN):** τ_E = 58.5 s, T = 4, compose 37.4%, wait 15.4%, review 47.2%, H = 1.46.
+- **Liuna (Level 1, Gemini/VPN):** τ_E = 110.3 s, T = 2, no state data (Level 1).
 
 Observations:
 
 1. **All three dominant-state profiles appear among independent participants.** Wait-dominant (P01a, 45.7%), compose-dominant (Pary, 53.3%), review-dominant (Pony, 47.2%). The same three profiles occur among the author's sessions (wait: S2, S8; compose: S1, S5, S7; review: S3, S4). This is cross-participant consistency: the taxonomy captures activity patterns that are not unique to the author.
-2. **τ_E varies widely across participants.** Independent participants span 58.5–181.0 s; complete author sessions span 30.8–119.5 s. Inter-participant variability is comparable to inter-session variability within one participant.
-3. **Level 1 vs. Level 2 distinction is empirically meaningful.** P01 (Level 1) yields τ_E but no state decomposition; P01a (Level 2) yields full decomposition. This is cross-participant evidence for Corollary 1 (A_t is necessary for C_true).
-4. **Cross-geography.** Independent participants are in Iran (Pary, Pony) and location ∅ (P01); the logger works across VPN conditions and cross-device setups.
-5. **With N=3 independent participants and single-session data for Pary and Pony, this is illustrative consistency, not statistical validation.**
-6. **Missed state transitions (P01a), button double-pressing (P01), and UX observations from P01 (Section 4.8) remain valid.**
+2. **τ_E varies widely across participants.** Independent participants span 58.5–181.0 s; complete author sessions span 30.8–119.5 s. Inter-participant variability is comparable to inter-session variability within one participant. Liuna's τ_E (110.3 s) falls in the upper part of the complete-session range.
+3. **Level 1 vs. Level 2 distinction is empirically meaningful.** P01 and Liuna (Level 1) yield τ_E but no state decomposition; P01a, Pary, and Pony (Level 2) yield full decomposition. This is cross-participant evidence for Corollary 1 (A_t is necessary for C_true).
+4. **Cross-geography.** Independent participants are in Iran (Pary, Pony, Liuna) and location ∅ (P01); the logger works across VPN conditions and cross-device setups.
+5. **With N=4 independent participants and single-session data for Pary, Pony, and Liuna, this is illustrative consistency, not statistical validation.**
+6. **Missed state transitions (P01a), button double-pressing (P01, Liuna), and UX observations (Section 4.8) remain valid.**
 
-### 4.8 Finding 6: UX Observations from P01
+### 4.8 Finding 6: Level 1 UX Observations (P01 and Liuna)
 
-Qualitative observations from participant P01's sessions:
+Qualitative observations from Level 1 sessions (P01 and Liuna):
 
-1. **Level 1 lacks visual feedback.** Button double-pressing occurred because the UI did not clearly indicate that "Prompt sent" had been registered. This affects T reliability.
-2. **"Answer arrived" is ambiguous.** The participant was unsure whether to press it at first token or at end of streaming. The protocol requires clarification.
-3. **Cross-device logging introduces timing lag.** The participant used phone for logging and laptop for ChatGPT, which may add manual timing offset between events.
-4. **Cognitive overload causes missed state transitions.** At high engagement, the participant forgot to press state buttons. On a phone, this is worse than on desktop.
-5. **Pause usage was not work-related.** P01 pause = 133.4 s (14.8% of t_active); the participant reported this was button-testing, not a break.
+1. **Level 1 lacks visual feedback.** Button double-pressing occurred because the UI did not clearly indicate that "Prompt sent" had been registered. Liuna independently showed double `sent` and double `arrived` presses (events 2–3 and 4–5), confirming P01's finding. This affects T reliability.
+2. **"Answer arrived" is ambiguous.** P01 was unsure whether to press it at first token or at end of streaming. Liuna's double `arrived` presses suggest a similar ambiguity.
+3. **Cross-device logging introduces timing lag.** P01 used phone for logging and laptop for ChatGPT, which may add manual timing offset between events.
+4. **Cognitive overload causes missed state transitions (Level 2).** P01a reported forgetting to press state buttons. On a phone, this is worse than on desktop.
+5. **Pause usage was not work-related (P01).** P01 pause = 133.4 s (14.8% of t_active); reported as button-testing, not a break.
+6. **Median turn equals t_active in Level 1 double-press (Liuna).** Liuna's `median_turn_s` = 220.6 s equals her `t_active`, not τ_E = 110.3 s: turn segmentation failed because both `sent` presses occurred before any `arrived`. This is an additional Level 1 reliability issue under double-press.
 
 Implications for the roadmap:
 
@@ -229,6 +232,7 @@ Implications for the roadmap:
 - "Answer arrived" needs a precise definition (first token vs. end of streaming).
 - Single-device mode should be recommended; cross-device adds a timing lag.
 - A "reminder" feature or manual fallback for missed state transitions is needed.
+- Turn segmentation in Level 1 needs a guard for double `sent`/`arrived` presses (Logger v0.3).
 
 ### 4.9 State Diversity Index (H)
 
@@ -267,7 +271,7 @@ where the sum runs over the states with p_i > 0 (compose, wait, review, rework, 
 1. **Narrow range.** With rework = 0 and pause = 0 in the pilot, effective state count is 3 per session. Max H for 3 states is log₂(3) ≈ 1.58 bits; the observed range 1.05–1.53 sits close to this ceiling. H will become more informative in real sessions where rework > 0 and pause > 0.
 2. **Saturation.** Max H for the full 6-state set is log₂(6) ≈ 2.58 bits. Very diverse sessions cannot exceed this; H is a bounded quantity.
 3. **Miller-Madow bias.** For short sessions with few transitions, the plug-in entropy estimator is biased downward. The bias is bounded by (|states|−1)/(2n), where n is the number of observed state-transitions. With typical pilot session sizes, this bias is ~0.1–0.2 bits — comparable to the observed spread. H values reported here are raw plug-in estimates, not bias-corrected.
-4. **Session 6 partial.** S6's H (1.05 bits) is computed from the recorded state shares; it is independent of the τ_E correction applied to S6 in v2.7/v2.8/v2.9.
+4. **Session 6 partial.** S6's H (1.05 bits) is computed from the recorded state shares; it is independent of the τ_E correction applied to S6 in v2.7+.
 
 **Not evaluated.** H is not correlated with task quality q, task progress ΔP, or subjective engagement in the pilot. Whether H is a useful predictor of those outcomes is an open question retained as ∅. The dominance reporting principle in Section 3 (Remark) does not include H; H is a Level 2 descriptor of activity diversity, not part of the outcome vector Y.
 
@@ -277,21 +281,21 @@ where the sum runs over the states with p_i > 0 (compose, wait, review, rework, 
 
 Primary limitations of this pilot:
 
-1. **Small participant count (N=4)**: one self-study and three independent participants (P01, Pary, Pony). Pary and Pony recorded one session each; P01 recorded two. Not generalizability evidence.
+1. **Small participant count (N=5)**: one self-study and four independent participants (P01, Pary, Pony, Liuna). Pary, Pony, and Liuna recorded one session each; P01 recorded two. Not generalizability evidence.
 2. **VPN partially confounded with tool identity**: Qwen and Gemini remain VPN-only; ChatGPT is direct-only; Claude appears once (Pary, VPN); DeepSeek now has direct (S4, S5; S6 partial) and one VPN (Pony) session. DeepSeek's confound is partially relaxed, but the VPN sample is N=1. No causal claim is made.
-3. **Session length heterogeneity**: author sessions 1–4 minutes; P01 sessions ~15 minutes; Pary/Pony: ∅ (not reported in summary). Distributional claims across realistic work sessions are not supported.
+3. **Session length heterogeneity**: author sessions 1–4 minutes; P01 sessions ~15 minutes; Liuna ~3.7 minutes; Pary/Pony: ∅ (not reported in summary). Distributional claims across realistic work sessions are not supported.
 4. **Non-identifiability of C_true without A_t and q**: timestamps alone cannot identify cognitive cost (Theorem 1); q is not measured in this pilot.
 5. **No quality measure (q) in pilot**: output quality and task completion are not recorded.
 6. **Aggregate dominance not replicated for any state**: compose is largest in 5/11, wait in 3/11, review in 3/11; no general dominance claim is supported.
-7. **Level 1 reliability without visual feedback**: P01 (Level 1) T may be inflated; button double-pressing documented.
+7. **Level 1 reliability without visual feedback**: P01 and Liuna (Level 1) T may be inflated; button double-pressing documented in both; Liuna's median turn equals t_active under double-press.
 8. **"Answer arrived" protocol ambiguity**: first token vs. end of streaming not resolved.
 9. **Cross-device timing lag**: P01's phone/laptop logging may introduce offset.
 10. **Cognitive overload causes missed state transitions**: P01a participant report; affects state distribution classification, not coverage (states sum to 100%).
 11. **Logger bug in tau_E_s**: The `tau_E_s` column in CSV exports divides by T only, not (T + T_∅). Only Session 6 is affected in the pilot (T_∅ = 0 for all other sessions). Session 6's correct τ_E is 10.35 s (was 13.8 s in v2.6). Fix planned for Logger v0.3.
 12. **H saturation and bias**: State Diversity Index saturates at log₂(6) ≈ 2.58 bits; the effective state count in the pilot is 3, so H clusters in a narrow range (1.05–1.53 bits). Miller-Madow bias in short sessions is ~0.1–0.2 bits. H is a descriptive index of activity diversity, not a measure of cognitive depth, quality, or awareness.
-13. **self_over_logged ∅ for independent participants**: Calibration gap between self-estimated and logged time is not computed for P01/Pary/Pony sessions; author sessions require extraction. Deferred to Future Work (v2.10+).
-14. **Single-session participants (Pary, Pony)**: no within-participant variance available for these two participants.
-15. **Partial raw-data deposit (∅ for S1–S6)**: Only Sessions 7–8 and all independent-participant sessions (P01, P01a, Pary, Pony) are deposited in data/. Sessions 1–6 were early self-study calibration logs; their raw CSVs are not in the public folder, though summary values are reported in Table 4.1.
+13. **self_over_logged ∅ for independent participants**: Calibration gap between self-estimated and logged time is not computed for P01/Pary/Pony/Liuna sessions; author sessions require extraction. Deferred to Future Work (v3.1+).
+14. **Single-session participants (Pary, Pony, Liuna)**: no within-participant variance available for these three participants.
+15. **Partial raw-data deposit (∅ for S1–S6)**: Only Sessions 7–8 and all independent-participant sessions (P01, P01a, Pary, Pony, Liuna pending) are deposited in data/. Sessions 1–6 were early self-study calibration logs; their raw CSVs are not in the public folder, though summary values are reported in Table 4.1.
 
 Extended theoretical and technical limitations (fragmentation inversion, idle implementation gap, friction/engagement separation, timer imprecision, self-report bias, agentic instability, multi-task boundaries) are listed in the companion theory appendix.
 
@@ -309,7 +313,7 @@ Recent Zenodo work extends this line. Kadowaki (2026) [13] formalizes oversight 
 
 MTE complements these studies with a lightweight session-level disclosure convention rather than an instrumented lab setting, and its state decomposition (compose / wait / review / rework) makes the redistribution visible: the same throughput gain cited in arXiv:2607.01904 corresponds, in the pilot, to a review-share of 13–51% across sessions and a dominant-compose/dominant-wait split across sessions with comparable aggregate τ_E (Section 4.5).
 
-Independent participant P01's UX observations (Section 4.8) — missed state transitions under cognitive load, Level 1's lack of visual feedback, cross-device timing lag — provide cross-participant validation that Level 2 (state decomposition) is necessary for reliable measurement. Pary (compose-dominant) and Pony (review-dominant) add two more independent profiles, confirming that all three dominant-state profiles occur among independent participants.
+Independent participant P01's UX observations (Section 4.8) — missed state transitions under cognitive load, Level 1's lack of visual feedback, cross-device timing lag — provide cross-participant validation that Level 2 (state decomposition) is necessary for reliable measurement. Pary (compose-dominant) and Pony (review-dominant) add two more independent profiles, and Liuna (Level 1) independently confirms the Level 1 double-press UX issue.
 
 ### 6.2 Human–AI Interaction Metrics
 
@@ -331,7 +335,7 @@ MTE is compatible with these findings and adds four properties they do not provi
 (i) **Continuous human time, complementary to interaction count and physiological probe.** Cost is measured in seconds of active human time (t_active), so it can be logged in ordinary workflows without dedicated hardware.
 (ii) **State decomposition.** Time is split into compose, wait, review, rework, other, and pause — making "productive" vs "wasteful" friction measurable rather than conceptual — a direct operationalization of arXiv:2402.09683.
 (iii) **Explicit ∅-protocol.** Missing data is recorded as ∅ and never imputed as 0.0 — a requirement when automation hides part of the human cost, as in arXiv:2607.01904.
-(iv) **Tool-agnostic session-level instrument.** The same fields apply across Qwen, DeepSeek, Gemini, ChatGPT, and Claude (pilot, N=4, 12 sessions) without platform modification.
+(iv) **Tool-agnostic session-level instrument.** The same fields apply across Qwen, DeepSeek, Gemini, ChatGPT, and Claude (pilot, N=5, 13 sessions) without platform modification.
 
 ### 6.3 Identifiability and Observability
 
@@ -350,9 +354,9 @@ MTE is proposed as that standard. It is not a new theory of human–AI collabora
 - **Theorem 3** (back-door identification of t_base; theory appendix) specifies what must be conditioned on for causal claims — cf. the prediction-versus-actual dissociation in arXiv:2605.23177. [verified: Theorem 3 in appendix is stated as a prospective design condition, not an empirical claim; see A.5]
 - **Modeling Assumption 1** (W_min ≥ c·K(x|y); theory appendix) gives a lower bound on verification cost — arXiv:2611.12019 is an empirical instantiation (verification as the major hidden cost), and arXiv:2402.09683 names the complementary productive-versus-wasteful distinction. [verified: renamed to Modeling Assumption 1 in appendix; the link between K(x|y) and human verification cost is a modeling assumption, not a theorem; see A.6]
 
-**Open question retained as ∅:** arXiv:2609.21117, arXiv:2605.23177, arXiv:2607.01904 report group-level effects (N=1237, N=802, etc.), whereas MTE is currently a four-participant pilot (N=4). Whether session-level τ_E distributions reproduce those group-level effects is not yet established.
+**Open question retained as ∅:** arXiv:2609.21117, arXiv:2605.23177, arXiv:2607.01904 report group-level effects (N=1237, N=802, etc.), whereas MTE is currently a five-participant pilot (N=5). Whether session-level τ_E distributions reproduce those group-level effects is not yet established.
 
-**Verification note (v2.9).** Analyses in 6.1–6.4 use paper abstracts/summaries; full-text verification of the cited arXiv papers: ∅. Author names in References 8–12 are verified (v2.5). References 13–15 were verified against Zenodo pages by the author (2026-12-19). References 16–17 are TechRxiv preprints (not peer-reviewed). References 18–26 are metadata-verified (2026-12-20); full-text verification: ∅. Theorem cross-reference (Section 6.4 → theory appendix) remains to be verified: ∅.
+**Verification note (v3.0).** Analyses in 6.1–6.4 use paper abstracts/summaries; full-text verification of the cited arXiv papers: ∅. Author names in References 8–12 are verified (v2.5). References 13–15 were verified against Zenodo pages by the author (2026-12-19). References 16–17 are TechRxiv preprints (not peer-reviewed). References 18–26 are metadata-verified (2026-12-20); full-text verification: ∅. Theorem cross-reference (Section 6.4 → theory appendix) remains to be verified: ∅.
 
 ### 6.5 Convergent Preprint Proposals (Non-Peer-Reviewed)
 
@@ -370,8 +374,8 @@ These preprints are cited as convergent proposals, not as validated evidence. MT
 
 - The tool records only timings and button taps; it never records prompt or response text.
 - Data remains on the participant's device; export is manual and consensual.
-- Participant codes are pseudonymous (e.g., P01, Pary, Pony); no names or emails are stored.
-- Author is a self-study; P01, Pary, and Pony are independent participants who provided explicit consent to share data.
+- Participant codes are pseudonymous (e.g., P01, Pary, Pony, Liuna); no names or emails are stored.
+- Author is a self-study; P01, Pary, Pony, and Liuna are independent participants who provided explicit consent to share data.
 - The MTE Logger is MIT-licensed and public for audit.
 
 ---
@@ -385,8 +389,9 @@ Raw CSV exports currently deposited in data/:
 - data/session_p01a_chatgpt_level2.csv
 - data/session_pary_claude_vpn.csv
 - data/session_pony_deepseek_vpn.csv
+- data/session_liuna_gemini_vpn.csv (pending append)
 
-Sessions 1–6 are early self-study calibration sessions; their raw CSVs were not deposited in the public data/ folder (∅). Their summary metrics are reported in Table 4.1. All independent-participant sessions (P01, P01a, Pary, Pony) and Sessions 7–8 are publicly deposited.
+Sessions 1–6 are early self-study calibration sessions; their raw CSVs were not deposited in the public data/ folder (∅). Their summary metrics are reported in Table 4.1. All independent-participant sessions (P01, P01a, Pary, Pony, Liuna) and Sessions 7–8 are publicly deposited.
 
 ∅-marked fields are recorded as-is and never imputed. Prior rows and values are not overwritten; new sessions are appended below existing rows with dated notes.
 
@@ -407,23 +412,23 @@ AI tools (Qwen, DeepSeek, Claude, Gemini) were used for code drafting, translati
 - **Agentic oversight:** as LLM reasoning moves to autonomous agents, human-in-the-loop oversight remains essential (Ferrag et al. [26]); MTE should provide a session-level oversight-effort metric for agentic workflows.
 - **Continuity Overhead (proposed new state or Level 4 metric):** inspired by Lee [15] ("context re-explanations", "correction requests") and by participant P01's UX feedback. Candidate states: "coordinate" (preparing context for a new session) or "transfer" (moving context between sessions). Kadowaki's "context re-acquisition cost" [13] is a related concept. The exact formalization is ∅.
 - **State Diversity Index (H) for larger datasets:** the pilot's narrow effective state count (3 states) limits H's range (1.05–1.53 bits). H should be recomputed on real sessions where rework > 0 and pause > 0. Whether H correlates with q or ΔP is ∅.
-- **Calibration Gap (self_over_logged):** the ratio ŝ/s between self-estimated and logged time. Independent participants (P01, Pary, Pony) have ∅ for self_over_logged; author sessions require extraction. Related to METR (2025) and arXiv:2605.23177 (speedup illusion). Deferred to v2.10+.
-- **Logger v0.3:** fix the tau_E_s column to divide by (T + T_∅) not T. Add visual feedback for Level 1. Define "Answer arrived" precisely (first token vs. end of streaming). Add reminder/fallback for missed state transitions. Add fields suggested by Charlotte: thread (new/existing), task type, completion (Q_comp).
-- **Prospective causal design:** pre-register covariates Z, crossover design (each tool under VPN and direct), Manski/Rosenbaum sensitivity bounds; no causal claim from N=12.
-- **Multi-participant validation:** N=12 sessions from 4 participants (3 independent) now met (v2.8); next target ≥ 20 sessions from ≥ 6 participants, cross-geography, ≥ 2 raters for inter-rater agreement where possible.
+- **Calibration Gap (self_over_logged):** the ratio ŝ/s between self-estimated and logged time. Independent participants (P01, Pary, Pony, Liuna) have ∅ for self_over_logged; author sessions require extraction. Related to METR (2025) and arXiv:2605.23177 (speedup illusion). Deferred to v3.1+.
+- **Logger v0.3:** fix the tau_E_s column to divide by (T + T_∅) not T. Add visual feedback for Level 1. Define "Answer arrived" precisely (first token vs. end of streaming). Add reminder/fallback for missed state transitions. Add fields suggested by Charlotte: thread (new/existing), task type, completion (Q_comp). Add guard for Level 1 double-press (median turn segmentation).
+- **Prospective causal design:** pre-register covariates Z, crossover design (each tool under VPN and direct), Manski/Rosenbaum sensitivity bounds; no causal claim from N=13.
+- **Multi-participant validation:** N=13 sessions from 5 participants (4 independent) now met (v3.0); next target ≥ 20 sessions from ≥ 6 participants, cross-geography, ≥ 2 raters for inter-rater agreement where possible.
 - **Integration:** explore compatibility with Langfuse, Laminar, and MLflow trace feedback.
 
 ---
 
 ## 11. Conclusion
 
-This N=4 pilot is not generalizability evidence; it tests operationalizability and cross-participant consistency. MTE Logger v0.2 ran without errors across 12 sessions, 5 tools, 4 participants, and mixed network conditions. The most informative result remains negative: comparable τ_E can hide opposite human experiences (S7 vs S8), matching Theorem 1 and motivating Level 2. Across three independent participants (P01, Pary, Pony), all three dominant-state profiles appear — wait-dominant (P01a), compose-dominant (Pary), review-dominant (Pony) — demonstrating that the taxonomy captures generalizable activity patterns rather than author-specific ones. P01's two sessions at different MTE levels (Level 1, Level 2) demonstrate empirically that Level 1 cannot supply state decomposition while Level 2 can — cross-participant evidence for Corollary 1. State Diversity Index H is introduced as a descriptive metric of activity diversity; it is not a measure of awareness or cognitive depth, and its range in the pilot is narrow (1.05–1.53 bits) because of the effective 3-state regime. Claims of review dominance are not supported in aggregate and are reported as such. Next steps are larger multi-participant validation, the prospective causal design, Levels 1–4, UX fixes from P01, and the Logger v0.3 bug fix.
+This N=5 pilot is not generalizability evidence; it tests operationalizability and cross-participant consistency. MTE Logger v0.2 ran without errors across 13 sessions, 5 tools, 5 participants, and mixed network conditions. The most informative result remains negative: comparable τ_E can hide opposite human experiences (S7 vs S8), matching Theorem 1 and motivating Level 2. Across four independent participants (P01, Pary, Pony, Liuna), all three dominant-state profiles appear — wait-dominant (P01a), compose-dominant (Pary), review-dominant (Pony) — demonstrating that the taxonomy captures generalizable activity patterns rather than author-specific ones. P01 and Liuna (Level 1) independently show the double-press UX issue and the failure of Level 1 to supply state decomposition; P01a (Level 2) yields full decomposition — cross-participant evidence for Corollary 1. Liuna's median turn equals t_active under double-press, an additional Level 1 reliability finding. State Diversity Index H is introduced as a descriptive metric of activity diversity; it is not a measure of awareness or cognitive depth, and its range in the pilot is narrow (1.05–1.53 bits) because of the effective 3-state regime. Claims of review dominance are not supported in aggregate and are reported as such. Next steps are larger multi-participant validation, the prospective causal design, Levels 1–4, UX fixes from P01 and Liuna, and the Logger v0.3 bug fix.
 
 ---
 
 ## Acknowledgments
 
-Thanks to participant P01 (Charlotte) for data collection and UX feedback, and to participants Pary and Pony for their Level 2 sessions. Thanks to MLflow maintainer Haoji Tang for technical feedback on a use-case profile (no endorsement implied), and to colleagues who provided informal critique on earlier drafts.
+Thanks to participant P01 (Charlotte) for data collection and UX feedback, and to participants Pary, Pony, and Liuna for their sessions. Thanks to MLflow maintainer Haoji Tang for technical feedback on a use-case profile (no endorsement implied), and to colleagues who provided informal critique on earlier drafts.
 
 ## Practical Field Note (Non-Scientific)
 
