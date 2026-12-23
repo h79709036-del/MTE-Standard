@@ -1,14 +1,21 @@
 # A Five-Participant Pilot of the Machine-Time Equivalent (MTE) Convention
 
-**Status:** Working Draft v3.0 — NOT ready for citation  
-**Author:** Mahmoud Reza Abdi (Independent Researcher)  
-**Date:** December 2026  
-**Repository:** https://github.com/h79709036-del/MTE-Standard  
-**Companion theory appendix:** docs/theory-appendix.md  
-**Locked prior draft:** Release paper-v3.0-draft — Zenodo DOI: 10.5281/zenodo.25480696  
+**Status:** Working Draft v3.1 — NOT ready for citation
+**Author:** Mahmoud Reza Abdi (Independent Researcher)
+**Date:** December 2026
+**Repository:** https://github.com/h79709036-del/MTE-Standard
+**Companion theory appendix:** docs/theory-appendix.md
+**Locked prior draft:** Release paper-v3.0-draft — Zenodo DOI: 10.5281/zenodo.25480696
 **Keywords:** human–AI interaction, time-on-task, measurement convention, ∅ protocol, multi-participant pilot, cognitive cost identifiability, cross-participant consistency, state diversity
 
-**Changes v2.9 → v3.0:**
+**Changes v3.0 → v3.1:**
+- Theorem 1 remark softened: no finite bound claim without explicit bounded-noise assumptions; added Partial-Identification Remark with C̲/C̄ interval.
+- Corollary 1 softened: A_t is one operationalization, not the unique minimal auxiliary.
+- τ_E positioning added to Conclusion: diagnostic signal, not enterprise KPI; fragmentation inversion acknowledged.
+- Limitation L16 added: construct validity of "cognitive cost" (engaged time ≠ effort without validation).
+- Table 2.1 "partial" row wording corrected: "direction ambiguous" replaces "underestimate".
+
+**Changes v2.9 → v3.0 (preserved):**
 - Added participant Liuna (independent, Iran, Gemini/VPN, Level 1): 13 sessions, 5 participants (1 author + 4 independent).
 - Updated Abstract, Section 2.2, Table 4.1 (new # column + Liuna row), Section 4.2, 4.7, 4.8, Section 5, Section 11.
 - Level 1 double-press confirmed by Liuna (independent of P01).
@@ -21,13 +28,13 @@
 
 Large Language Model (LLM) workflows are measured mainly on machine-side efficiency (tokens/sec, latency, cost), leaving the continuous human time spent composing prompts, waiting, reviewing outputs, and correcting errors largely unrecorded. We define the Machine-Time Equivalent (MTE) convention, τ_E = t_active / (T + T_∅), where t_active is active human time in a session, T is the number of recorded machine turns, and T_∅ is the number of unrecorded turns marked as ∅ (unrecorded, not zero).
 
-We formalize a Non-Identifiability Theorem: true cognitive cost C_true is not structurally identifiable from timestamp telemetry alone; additional observations are required, with activity indicators A_t (MTE Level 2) supplying the minimal necessary part. We present a five-participant pilot (13 sessions, 5 participants [1 author + 4 independent], 5 tools, MTE Logger v0.2, offline single-file HTML).
+We formalize a Non-Identifiability Theorem: true cognitive cost C_true is not structurally identifiable from timestamp telemetry alone; additional observations are required, with activity indicators A_t (MTE Level 2) supplying one operationalization of the necessary auxiliary observations. We present a five-participant pilot (13 sessions, 5 participants [1 author + 4 independent], 5 tools, MTE Logger v0.2, offline single-file HTML).
 
 Central illustrative evidence: two Gemini/VPN sessions with comparable τ_E (40.2 s vs 34.6 s; both within a 35–40 s band, well inside the session range 10.35–181.0 s) show inverted state distributions (Session 7: 51.6% compose / 11.9% wait / 36.5% review; Session 8: 34.1% compose / 52.0% wait / 13.8% review). One ratio hides opposite human experiences, which is the non-identifiability gap in practice.
 
 Further observations: across 11 state sessions, aggregate shares are compose 42.6%, wait 28.0%, review 29.4%; no single state dominates (compose largest in 5/11, wait 3/11, review 3/11). Rework was recorded as a real zero (not ∅) across all sessions with state tracking. State Diversity Index H is introduced as a descriptive metric (mean 1.42 bits, range 1.05–1.53) — not evaluative: high-H is not "better than" low-H. Network condition and tool identity remain confounded for Qwen/Gemini (VPN-only) and ChatGPT (direct-only), but partially relaxed for DeepSeek (direct + one VPN session); no causal claim is made. Heavier theoretical constructs (fragmentation inversion, generalized metric M*, Ω*, prospective causal baseline, algorithmic lower bound) are fenced in the companion theory appendix and are not validated here.
 
-Four independent participants (P01, Pary, Pony, Liuna) recorded sessions across four tools (ChatGPT, Claude, DeepSeek, Gemini), extending cross-participant consistency: P01 recorded two sessions at different MTE levels (Level 1 without state decomposition; Level 2 with full state decomposition), providing cross-participant evidence for Corollary 1 (A_t necessary) and for the state taxonomy; Pary (Claude/VPN) and Pony (DeepSeek/VPN) recorded Level 2 sessions showing compose-dominant and review-dominant profiles among independent participants; Liuna (Gemini/VPN) recorded a Level 1 session (τ_E = 110.3 s, T = 2, no state decomposition), fitting within the τ_E range and independently confirming the Level 1 double-press UX issue first reported by P01. This is an operational feasibility pilot; larger-scale validation is required.
+Four independent participants (P01, Pary, Pony, Liuna) recorded sessions across four tools (ChatGPT, Claude, DeepSeek, Gemini), extending cross-participant consistency: P01 recorded two sessions at different MTE levels (Level 1 without state decomposition; Level 2 with full state decomposition), providing cross-participant evidence for Corollary 1 (auxiliary observations necessary) and for the state taxonomy; Pary (Claude/VPN) and Pony (DeepSeek/VPN) recorded Level 2 sessions showing compose-dominant and review-dominant profiles among independent participants; Liuna (Gemini/VPN) recorded a Level 1 session (τ_E = 110.3 s, T = 2, no state decomposition), fitting within the τ_E range and independently confirming the Level 1 double-press UX issue first reported by P01. This is an operational feasibility pilot; larger-scale validation is required.
 
 ---
 
@@ -54,7 +61,7 @@ The Level 0 formulation τ_E = t_span / T in [5,6] is extended here by idle excl
 1. Formal definition of the MTE convention and the ∅-protocol.
 2. MTE Logger v0.2: an offline, single-file HTML tool for recording human time states.
 3. A five-participant pilot (13 sessions, 5 tools) demonstrating operational feasibility and cross-participant consistency.
-4. Formalization of the Non-Identifiability Theorem and the minimal auxiliary observations required for C_true.
+4. Formalization of the Non-Identifiability Theorem and the auxiliary observations required for C_true.
 
 *Practical engagement with MLflow is reported separately as a field note and is not a scientific contribution or endorsement (see Acknowledgments).*
 
@@ -72,7 +79,7 @@ The Level 0 formulation τ_E = t_span / T in [5,6] is extended here by idle excl
 | τ_E | Carrier span ratio: t_active / (T + T_∅) | 0 |
 | ∅ | Explicit marker for unrecorded/missing data (never = 0.0) | 0 |
 | coverage | T / (T + T_∅) | 0/1 |
-| partial | Flag: T_∅ > 0 ⇒ τ_E underestimate | 0 |
+| partial | Flag: T_∅ > 0 ⇒ τ_E direction ambiguous without assumptions on unrecorded-turn cost (see Theorem 1, Partial-Identification Remark) | 0 |
 | A_t | Activity indicator (compose, wait, review, rework, other) | 2 |
 | H | State Diversity Index = −Σ pᵢ log₂(pᵢ) | 2 |
 | s_i | Engaged cognitive time in turn i | latent |
@@ -123,7 +130,15 @@ The pilot reports descriptive statistics only. Network condition and tool identi
 
 *Remark.* If a wait interval involves active cognitive monitoring, that portion belongs to s_i (or is captured via A_t), not to η_i; the non-identifiability comes from unobserved decomposition, not from defining wait as zero cost.
 
-**Corollary 1 (Minimal Auxiliary Observations).** To identify C_true, the minimal auxiliary set is O_aux ⊇ {A_t, q, scale}. With error-free A_t, s_i = ∫ A_t dt over turn i. MTE Level 2 supplies A_t (necessary); full identification of C_true additionally requires q (Levels 3–4), a declared scale, and Q_comp where task completion is ambiguous.
+*Remark (Partial Identification).* Theorem 1 establishes non-identifiability; it does not, by itself, yield a finite lower or upper bound on C_true. Under explicit bounded-noise assumptions — specifically, 0 ≤ η_i ≤ η_max for all i, and 0 ≤ s_u ≤ s_max for each unrecorded turn u — a partial-identification interval can be derived:
+
+    C̲_true = Σ_i max(0, D_i − η_max)
+           ≤ C_true
+           ≤ Σ_i D_i + Σ_u s_max = C̄_true.
+
+Without such bounds, the observed durations {D_i} are consistent with arbitrarily large or arbitrarily small C_true. The ∅-protocol (unrecorded ≠ 0) is a data-hygiene principle that prevents false precision; it does not, alone, create identification or a bound. Deriving tight partial-identification bounds under defensible η_max and s_max assumptions is left for future work (v3.1+).
+
+**Corollary 1 (Auxiliary Observations).** To identify C_true, some auxiliary observation beyond timestamps is required (Theorem 1). Candidate auxiliary sets include activity indicators A_t, quality assessments q, declared scales, physiological measures, think-aloud protocols, keystroke dynamics, or experience sampling. MTE Level 2 supplies A_t as one operationalization; full identification of C_true additionally requires q (Levels 3–4), a declared scale, and Q_comp where task completion is ambiguous. We do not claim A_t is the unique minimal auxiliary — it is the one MTE operationalizes.
 
 **Remark (Dominance Reporting).** Because collapsing (τ_E, outcome) into a scalar requires arbitrary weights (Goodhart's law), we adopt dominance reporting: Session A dominates B iff τ_A ≤ τ_B AND Y_A ≥ Y_B, where Y = outcome vector (q, ΔP, Q_comp) from Levels 3–4. The comparison is component-wise: q_A ≥ q_B ∧ ΔP_A ≥ ΔP_B ∧ Q_comp_A ≥ Q_comp_B. Pareto dominance (at least one strict) can be defined on top of this. Since these outcomes are not measured in the pilot, this is a design principle for future work, not an empirical claim.
 
@@ -210,7 +225,7 @@ Observations:
 
 1. **All three dominant-state profiles appear among independent participants.** Wait-dominant (P01a, 45.7%), compose-dominant (Pary, 53.3%), review-dominant (Pony, 47.2%). The same three profiles occur among the author's sessions (wait: S2, S8; compose: S1, S5, S7; review: S3, S4). This is cross-participant consistency: the taxonomy captures activity patterns that are not unique to the author.
 2. **τ_E varies widely across participants.** Independent participants span 58.5–181.0 s; complete author sessions span 30.8–119.5 s. Inter-participant variability is comparable to inter-session variability within one participant. Liuna's τ_E (110.3 s) falls in the upper part of the complete-session range.
-3. **Level 1 vs. Level 2 distinction is empirically meaningful.** P01 and Liuna (Level 1) yield τ_E but no state decomposition; P01a, Pary, and Pony (Level 2) yield full decomposition. This is cross-participant evidence for Corollary 1 (A_t is necessary for C_true).
+3. **Level 1 vs. Level 2 distinction is empirically meaningful.** P01 and Liuna (Level 1) yield τ_E but no state decomposition; P01a, Pary, and Pony (Level 2) yield full decomposition. This is cross-participant evidence for Corollary 1 (auxiliary observations are necessary for C_true).
 4. **Cross-geography.** Independent participants are in Iran (Pary, Pony, Liuna) and location ∅ (P01); the logger works across VPN conditions and cross-device setups.
 5. **With N=4 independent participants and single-session data for Pary, Pony, and Liuna, this is illustrative consistency, not statistical validation.**
 6. **Missed state transitions (P01a), button double-pressing (P01, Liuna), and UX observations (Section 4.8) remain valid.**
@@ -296,6 +311,7 @@ Primary limitations of this pilot:
 13. **self_over_logged ∅ for independent participants**: Calibration gap between self-estimated and logged time is not computed for P01/Pary/Pony/Liuna sessions; author sessions require extraction. Deferred to Future Work (v3.1+).
 14. **Single-session participants (Pary, Pony, Liuna)**: no within-participant variance available for these three participants.
 15. **Partial raw-data deposit (∅ for S1–S6)**: Only Sessions 7–8 and all independent-participant sessions (P01, P01a, Pary, Pony, Liuna pending) are deposited in data/. Sessions 1–6 were early self-study calibration logs; their raw CSVs are not in the public folder, though summary values are reported in Table 4.1.
+16. **Construct validity of "cognitive cost"**: C_true = Σ s_i is defined as engaged time, not directly as cognitive effort. One minute composing an easy prompt is not one minute composing a hard prompt. The label "cognitive cost" is retained for continuity with the measurement-gap literature (METR, Mozannar, arXiv:2611.12019), but readers should interpret C_true as "engaged time" unless a validation argument linking s_i to effort (e.g., NASA-TLX, EEG, keystroke dynamics) is provided. This validation is ∅ in the current pilot and is deferred to v3.1+.
 
 Extended theoretical and technical limitations (fragmentation inversion, idle implementation gap, friction/engagement separation, timer imprecision, self-report bias, agentic instability, multi-task boundaries) are listed in the companion theory appendix.
 
@@ -422,7 +438,11 @@ AI tools (Qwen, DeepSeek, Claude, Gemini) were used for code drafting, translati
 
 ## 11. Conclusion
 
-This N=5 pilot is not generalizability evidence; it tests operationalizability and cross-participant consistency. MTE Logger v0.2 ran without errors across 13 sessions, 5 tools, 5 participants, and mixed network conditions. The most informative result remains negative: comparable τ_E can hide opposite human experiences (S7 vs S8), matching Theorem 1 and motivating Level 2. Across four independent participants (P01, Pary, Pony, Liuna), all three dominant-state profiles appear — wait-dominant (P01a), compose-dominant (Pary), review-dominant (Pony) — demonstrating that the taxonomy captures generalizable activity patterns rather than author-specific ones. P01 and Liuna (Level 1) independently show the double-press UX issue and the failure of Level 1 to supply state decomposition; P01a (Level 2) yields full decomposition — cross-participant evidence for Corollary 1. Liuna's median turn equals t_active under double-press, an additional Level 1 reliability finding. State Diversity Index H is introduced as a descriptive metric of activity diversity; it is not a measure of awareness or cognitive depth, and its range in the pilot is narrow (1.05–1.53 bits) because of the effective 3-state regime. Claims of review dominance are not supported in aggregate and are reported as such. Next steps are larger multi-participant validation, the prospective causal design, Levels 1–4, UX fixes from P01 and Liuna, and the Logger v0.3 bug fix.
+This N=5 pilot is not generalizability evidence; it tests operationalizability and cross-participant consistency. MTE Logger v0.2 ran without errors across 13 sessions, 5 tools, 5 participants, and mixed network conditions. The most informative result remains negative: comparable τ_E can hide opposite human experiences (S7 vs S8), matching Theorem 1 and motivating Level 2. Across four independent participants (P01, Pary, Pony, Liuna), all three dominant-state profiles appear — wait-dominant (P01a), compose-dominant (Pary), review-dominant (Pony) — demonstrating that the taxonomy captures generalizable activity patterns rather than author-specific ones. P01 and Liuna (Level 1) independently show the double-press UX issue and the failure of Level 1 to supply state decomposition; P01a (Level 2) yields full decomposition — cross-participant evidence for Corollary 1. Liuna's median turn equals t_active under double-press, an additional Level 1 reliability finding. State Diversity Index H is introduced as a descriptive metric of activity diversity; it is not a measure of awareness or cognitive depth, and its range in the pilot is narrow (1.05–1.53 bits) because of the effective 3-state regime. Claims of review dominance are not supported in aggregate and are reported as such.
+
+**Positioning of τ_E.** τ_E is a diagnostic signal for session-level friction, not an enterprise evaluation KPI. It is susceptible to fragmentation inversion (Appendix Theorem 2): splitting outputs into more turns can artificially reduce τ_E without reducing true human cost. For enterprise evaluation, we recommend dominance / Pareto reporting over scalar collapse: report task completion, quality, rework, and total human time per completed task jointly. τ_E's value lies in making hidden human time visible alongside machine metrics — not in replacing outcome-based evaluation.
+
+Next steps are larger multi-participant validation, the prospective causal design, Levels 1–4, UX fixes from P01 and Liuna, and the Logger v0.3 bug fix.
 
 ---
 
