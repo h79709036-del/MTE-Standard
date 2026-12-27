@@ -5,7 +5,8 @@
 **Date:** December 2026
 **Repository:** https://github.com/h79709036-del/MTE-Standard
 **Companion theory appendix:** docs/theory-appendix.md
-**Locked prior draft:** Release paper-v3.0-draft — Zenodo DOI: 10.5281/zenodo.25480696
+Locked prior draft: Release paper-v3.0-draft — Zenodo DOI: 10.5281/zenodo.25480696
+Current draft: Release paper-v3.1-draft — Zenodo DOI: 10.5281/zenodo.25579468
 **Keywords:** human–AI interaction, time-on-task, measurement convention, ∅ protocol, multi-participant pilot, cognitive cost identifiability, cross-participant consistency, state diversity
 
 **Changes v3.0 → v3.1:**
