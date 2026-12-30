@@ -3,7 +3,7 @@
 **Author:** Mahmoud Reza Abdi (Independent Researcher)
 **License:** MIT
 **Status:** Active Development | Pilot Phase (v3.2 Draft — Locked)
-**Latest Locked Release:** paper-v3.2-draft — (DOI pending)
+**Latest Locked Release:** paper-v3.2-draft — https://doi.org/10.5281/zenodo.25807998
 **Prior Locked Release:** paper-v3.1-draft — https://doi.org/10.5281/zenodo.25579468
 **Spec v1.0:** https://doi.org/10.5281/zenodo.25091078
 **Critique / Article v1.1:** https://doi.org/10.5281/zenodo.25159860
@@ -100,7 +100,7 @@ A one-page profile for logging MTE-compatible human time in MLflow traces. Maint
 - MTE Standard v1.0 — DOI: 10.5281/zenodo.25091078
 - MTE v1.1 (When the Machine Takes Our Time) — DOI: 10.5281/zenodo.25159860
 - Paper Draft v3.2 — `docs/paper-draft.md` (Working Draft, NOT ready for citation)
-- Locked Release v3.2 — `paper-v3.2-draft` — (DOI pending)
+- Locked Release v3.2 — `paper-v3.2-draft` — https://doi.org/10.5281/zenodo.25807998
 - Locked Release v3.1 — `paper-v3.1-draft` — https://doi.org/10.5281/zenodo.25579468
 - Locked Release v3.0 — `paper-v3.0-draft` — https://doi.org/10.5281/zenodo.25480696
 - Locked Release v2.8 — `paper-v2.8-draft` — https://doi.org/10.5281/zenodo.25427903
